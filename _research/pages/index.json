@@ -1,0 +1,218 @@
+{
+ "title": "티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티",
+ "h": 6044,
+ "videos": [
+  {
+   "tag": "IFRAME",
+   "src": "https://www.youtube.com/embed/?autoplay=1&autohide=1&modestbranding=0&rel=0&showinfo=0&controls=0&disablekb=1&enablejsapi=1&iv_load_policy=3&origin=https%3A%2F%2Fteaapotheca.com&widgetid=1&forigin=https%3A%2F%2Fteaapotheca.com%2F&aoriginsup=1&vf=1",
+   "w": 0,
+   "h": 0
+  },
+  {
+   "tag": "IFRAME",
+   "src": "https://www.youtube.com/embed/?autoplay=1&autohide=1&modestbranding=0&rel=0&showinfo=0&controls=0&disablekb=1&enablejsapi=1&iv_load_policy=3&origin=https%3A%2F%2Fteaapotheca.com&widgetid=2&forigin=https%3A%2F%2Fteaapotheca.com%2F&aoriginsup=1&vf=6",
+   "w": 1739,
+   "h": 978
+  }
+ ],
+ "bgs": [
+  {
+   "bg": "url(\"https://cdn.imweb.me/thumbnail/20261126/bb8f90df74e9f.jpg\")",
+   "w": 1690,
+   "h": 958,
+   "y": 39
+  },
+  {
+   "bg": "url(\"https://cdn.imweb.me/thumbnail/20261126/e48cd2a3b2034029.jpg\")",
+   "w": 526,
+   "h": 526,
+   "y": 2678
+  },
+  {
+   "bg": "url(\"https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/934669794_18604680481069635_5535437804547463370_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=sNQc4jR6jx0Q7kNvwHz7FWq&_nc_oc=",
+   "w": 303,
+   "h": 303,
+   "y": 5122
+  },
+  {
+   "bg": "url(\"https://scontent-nrt1-1.cdninstagram.com/v/t51.82787-15/926649816_18603692254069635_7753005019634445484_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qSAjKxXqvAYQ7kNvwEBmrF-&_nc_oc=",
+   "w": 303,
+   "h": 303,
+   "y": 5122
+  },
+  {
+   "bg": "url(\"https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/916887100_18602938090069635_7486251567623509278_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=LAfnuBOdcxIQ7kNvwHFwVmZ&_nc_oc=Ado3a4_p",
+   "w": 303,
+   "h": 303,
+   "y": 5122
+  },
+  {
+   "bg": "url(\"https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/881397164_18599075119069635_4788775905492968166_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=rusjzeU_l6wQ7kNvwHrO6P_&_nc_oc=",
+   "w": 303,
+   "h": 303,
+   "y": 5122
+  },
+  {
+   "bg": "url(\"https://scontent-nrt1-1.cdninstagram.com/v/t51.82787-15/877679697_18598339075069635_7234350090568304043_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qO9QIvAMQq8Q7kNvwFIae7S&_nc_oc=",
+   "w": 303,
+   "h": 303,
+   "y": 5437
+  },
+  {
+   "bg": "url(\"https://scontent-nrt1-1.cdninstagram.com/v/t51.82787-15/840094859_18591345502069635_3944092445778575027_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=T7zpkwwPWYAQ7kNvwF4q36i&_nc_oc=",
+   "w": 303,
+   "h": 303,
+   "y": 5437
+  },
+  {
+   "bg": "url(\"https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/830612433_18588307183069635_2265000050879714872_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=qbJqZYcUAEkQ7kNvwHIPwI7&_nc_oc=",
+   "w": 303,
+   "h": 303,
+   "y": 5437
+  },
+  {
+   "bg": "url(\"https://scontent-nrt6-1.cdninstagram.com/v/t51.82787-15/828859476_18587181190069635_169904689478774394_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=uqM7jetXqEIQ7kNvwEEVWBl&_nc_oc=A",
+   "w": 303,
+   "h": 303,
+   "y": 5437
+  }
+ ],
+ "imgs": [
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230428/0e04fbf4f8357.png",
+   "alt": "티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티",
+   "w": 210,
+   "h": 210,
+   "y": 39
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230428/0e04fbf4f8357.png",
+   "alt": "티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티",
+   "w": 210,
+   "h": 210,
+   "y": 39
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20261126/9c7bcbc63cd843e2.jpg",
+   "alt": "단팥차 Danpatt",
+   "w": 750,
+   "h": 750,
+   "y": 2035
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20261126/f7f76cfc698d4038.jpg",
+   "alt": "골든 모과 #24 Golden Mogwa",
+   "w": 750,
+   "h": 750,
+   "y": 2035
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230526/f217eb2924993.jpg",
+   "alt": "프룻 딜라잇 Fruit Delight",
+   "w": 750,
+   "h": 750,
+   "y": 2035
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230526/aeca99d86f4ab.jpg",
+   "alt": "스피릿 오브 아마존 Spirit of Amazon",
+   "w": 750,
+   "h": 750,
+   "y": 2035
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/5c8073ad99108.jpg",
+   "alt": "Sweet Red Bean",
+   "w": 501,
+   "h": 501,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/c6bb99ed903af.jpg",
+   "alt": "Golden Mogwa #24",
+   "w": 502,
+   "h": 502,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/e9fd133532453.jpg",
+   "alt": "Spirit of Amazon",
+   "w": 503,
+   "h": 503,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/516b55d7849f9.jpg",
+   "alt": "Fruit Delight",
+   "w": 504,
+   "h": 504,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/d0f1edc8bb9af.jpg",
+   "alt": "Sujeonggwa Black Tea",
+   "w": 505,
+   "h": 505,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/cbd3961e35e47.jpg",
+   "alt": "Signature Earl Grey",
+   "w": 506,
+   "h": 506,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/166ada7dab82f.jpg",
+   "alt": "Honey Chamomile",
+   "w": 507,
+   "h": 507,
+   "y": 4160
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/0ba64a52888e8.jpg",
+   "alt": "Grain Coffee",
+   "w": 508,
+   "h": 508,
+   "y": 4385
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/8006fa18570b2.jpg",
+   "alt": "Vital Mint",
+   "w": 509,
+   "h": 509,
+   "y": 4385
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/a44c0e6ca25fc.jpg",
+   "alt": "Purple Breeze",
+   "w": 510,
+   "h": 510,
+   "y": 4385
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/3810759645d16.jpg",
+   "alt": "Citric Rose Garden",
+   "w": 511,
+   "h": 511,
+   "y": 4385
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/9e9066bba4bf9.jpg",
+   "alt": "All about Lotus",
+   "w": 512,
+   "h": 512,
+   "y": 4385
+  },
+  {
+   "src": "https://cdn.imweb.me/upload/S202304207d70595bcb209/5a63beb10e086.jpg",
+   "alt": "Jujube Cinnamon",
+   "w": 513,
+   "h": 513,
+   "y": 4385
+  }
+ ],
+ "text": "OUR STORY\n\n한 잔의 차가\n하루의 쉼표가 되도록\n\n티아포테카는 한국의 차와 오래 곁에 있던 재료를 오늘의 입맛으로 다시 블렌딩하는 티 브랜드입니다.\n\n2004년 차 일을 시작해 하동에서 직접 차를 기르고 만들었고, 2018년 청주에 티아포테카를 열었습니다. 여러 기업과 카페 브랜드의 제품과 티 메뉴를 오랫동안 개발하고 공급하며 쌓은 블렌딩의 기준으로, 매일 마셔도 질리지 않는 맛을 고민합니다.\n\n대한명인 차블렌딩명인 이소연\nSo Youn Teana Lee · Tea Blending Master, Korea Masters Association (No. 23-737)\n@masterteana\n\n브랜드 이야기\n\nSIGNATURE BLENDS\n\n티아포테카 대표 블렌드\n\nHOT · 특허 로스팅\n\nDanpatt\n단팥차 · 15티백\n\n구운 국산 팥과 나한과, 설탕 없이 달큰한 한 잔\n\n25,000원\n\nHOT & ICED\n\nGolden Mogwa #24\n골든 모과 #24 · 15티백\n\n모과·유자·생강·강황, 가볍고 향긋한 금빛 한 잔\n\n25,000원\n\nICED TEA BAG\n\nFruit Delight\n프룻 딜라잇 · 리얼 허브 아이스티\n\n히비스커스와 과일이 어우러진 루비빛 아이스티\n\n25,000원\n\nICED TEA BAG\n\nSpirit of Amazon\n스피릿 오브 아마존 · 리얼 허브 아이스티\n\n루이보스·허니부시, 달큰하고 둥근 트로피컬 아이스티\n\n25,000원\n\nONE-DAY CLASS\n\n나만의 차를 블렌딩하는\n티 블렌딩 원데이 클래스\n\n찻잎과 꽃, 곡물과 과일의 향을 직접 맡고 골라 나만의 블렌딩 티를 만들어 보는 시간입니다. 대한명인 차블렌딩명인 이소연이 함께합니다.\n\n일정\n월·수·금 오후 2시\n장소\n청주시 청주역로 661-4, 1층\n정원\n회차당 10명\n수강료\n60,000원 (예약금 10,000원)\n일정 보고 예약하기\n카톡으로 문의\n신규 회원은 클래스 5,000원 할인 쿠폰을 받을 수 있어요.\n\nFOR CAFÉ & BUSINESS\n\n카페와 기업을 위한\n블렌딩 티 납품\n\n여러 기업과 카페 브랜드의 제품과 티 메뉴를 개발하고 공급해 온 블렌딩으로, 매장의 메뉴와 브랜드에 맞는 차를 만들어 드립니다. 사업자 전용 도매가는 문의 시 안내해 드립니다.\n\n납품 문의하기\n이메일 문의\n\n비즈니스·제휴 soyounlee03@gmail.com · 043-715-1541\n\nSUPPLY\n티백 · 리프티(벌크) 공급\nMENU\n아이스티 등 음료 메뉴 개발\nCUSTOM\n브랜드 맞춤 블렌딩\nGIFT\n기업 선물 · 대량 주문\n\nBLEND LIBRARY\n\n티아포테카 블렌드 라이브러리\nSweet Red Bean\n단팥\nGolden Mogwa #24\n골든 모과 #24\nSpirit of Amazon\n스피릿 오브 아마존\nFruit Delight\n프룻 딜라잇\nSujeonggwa Black Tea\n수정과 블랙티\nSignature Earl Grey\n시그니처 얼그레이\nHoney Chamomile\n허니 캐모마일\nGrain Coffee\n곡물커피\nVital Mint\n바이탈 민트\nPurple Breeze\n퍼플 브리즈\nCitric Rose Garden\n시트릭 로즈가든\nAll about Lotus\n올 어바웃 로터스\nJujube Cinnamon\n쥬쥬브 시나몬\n\n카페·기업 납품용 블렌드입니다. 원료와 배합은 메뉴에 맞게 조정해 드립니다.\n\nINSTAGRAM\n\n티아포테카의 일상\n@teaapotheca\n블렌더 @masterteana\n\t\n\t\n\t\n\t\n\t\n\t\n\t\t",
+ "fonts": "\"Libre Baskerville\", NanumSquare, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Nanum Gothic\", \"Noto Sans\", \"sans-serif\"",
+ "html": 479208
+}

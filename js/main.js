@@ -1,0 +1,293 @@
+/* tea Apotheca renewal — interactions */
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var body = document.body;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- 부드러운 스크롤 (Lenis + ScrollTrigger) ---------- */
+  var lenis = null;
+  if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+  if (window.Lenis && !reduce) {
+    lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true });
+    window.__lenis = lenis;
+    if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
+    if (window.gsap) {
+      gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+    }
+    lenis.stop();
+  }
+  function scrollToEl(el) {
+    if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.8 });
+    else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }
+  $$('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var t = $(a.getAttribute("href"));
+      if (!t) return;
+      e.preventDefault();
+      closeNav();
+      scrollToEl(t);
+    });
+  });
+
+  /* ---------- 로더 → 오픈 ---------- */
+  var opened = false;
+  function open() {
+    if (opened) return; opened = true;
+    body.classList.remove("is-loading");
+    setTimeout(function () { body.classList.add("open"); if (lenis) lenis.start(); }, 350);
+  }
+  var poster = $(".vis__poster");
+  var minT = new Promise(function (r) { setTimeout(r, reduce ? 0 : 1300); });
+  var imgT = new Promise(function (r) { if (!poster || poster.complete) r(); else { poster.onload = r; poster.onerror = r; } });
+  Promise.all([minT, imgT]).then(open);
+  setTimeout(open, 4500);
+
+  /* ---------- 혜택 띠 ---------- */
+  var px = $(".promo__x");
+  try { if (sessionStorage.getItem("ta_promo_x")) body.classList.add("promo-off"); } catch (e) {}
+  if (px) px.addEventListener("click", function () {
+    body.classList.add("promo-off");
+    try { sessionStorage.setItem("ta_promo_x", "1"); } catch (e) {}
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+
+  /* ---------- 헤더 ---------- */
+  var hd = $(".hd"), lastY = 0;
+  function onScroll() {
+    var y = window.scrollY;
+    hd.classList.toggle("bl", y > 60);
+    body.classList.toggle("scrolled", y > window.innerHeight * 0.6);
+    var seq = $(".seq"), inSeq = false;
+    if (seq) { var r = seq.getBoundingClientRect(); inSeq = r.top < 10 && r.bottom > window.innerHeight * 0.6; }
+    hd.classList.toggle("hide", (y > 500 && y > lastY + 2 && !body.classList.contains("nav-on")) || inSeq);
+    if (y < lastY - 2 && !inSeq) hd.classList.remove("hide");
+    lastY = y;
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var ham = $(".hd__ham"), mnav = $(".mnav");
+  function closeNav() {
+    body.classList.remove("nav-on");
+    if (ham) ham.setAttribute("aria-expanded", "false");
+    if (mnav) mnav.setAttribute("aria-hidden", "true");
+    if (lenis && opened) lenis.start();
+  }
+  if (ham) ham.addEventListener("click", function () {
+    var on = !body.classList.contains("nav-on");
+    if (!on) return closeNav();
+    body.classList.add("nav-on");
+    ham.setAttribute("aria-expanded", "true");
+    mnav.setAttribute("aria-hidden", "false");
+    if (lenis) lenis.stop();
+  });
+
+  /* ---------- 등장 모션 (.mo) ---------- */
+  var mos = $$(".mo, .lib__list");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("active"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+    mos.forEach(function (el) { io.observe(el); });
+  } else mos.forEach(function (el) { el.classList.add("active"); });
+  $$(".lib__list li").forEach(function (li, i) { li.style.transitionDelay = (i * 0.055) + "s, " + (i * 0.055) + "s, 0s"; });
+
+  /* ---------- 히어로 유튜브 배경 (고객 제작 영상) ---------- */
+  var ytBox = $("#heroYT");
+  function loadYT(cb) {
+    if (window.YT && YT.Player) return cb();
+    var prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () { if (prev) prev(); cb(); };
+    if (!$("#yt-api")) { var s = document.createElement("script"); s.id = "yt-api"; s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s); }
+  }
+  if (ytBox && location.protocol !== "file:") {
+    loadYT(function () {
+      var portrait = window.innerWidth / window.innerHeight < 0.8;
+      var id = portrait ? ytBox.dataset.ytPortrait : ytBox.dataset.yt, holder = document.createElement("div");
+      ytBox.classList.toggle("pt", portrait);
+      ytBox.appendChild(holder);
+      var p = new YT.Player(holder, {
+        videoId: id, host: "https://www.youtube-nocookie.com",
+        playerVars: { autoplay: 1, mute: 1, controls: 0, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3, fs: 0 },
+        events: {
+          onReady: function (e) { e.target.mute(); e.target.playVideo(); },
+          onStateChange: function (e) {
+            if (e.data === 1) setTimeout(function () { ytBox.classList.add("on"); }, 900);
+            if (e.data === 0) { e.target.seekTo(0); e.target.playVideo(); }
+          }
+        }
+      });
+      window.__heroYT = p;
+      var visEl = $(".vis");
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+        if (!p.playVideo) return;
+        if (es[0].isIntersecting) p.playVideo(); else p.pauseVideo();
+      }, { threshold: 0.05 }).observe(visEl);
+    });
+  }
+
+  /* ---------- 필름 팝업 ---------- */
+  var film = $(".film"), fif = film && $("iframe", film);
+  function closeFilm() {
+    film.classList.remove("on"); film.setAttribute("aria-hidden", "true"); body.classList.remove("film-on");
+    setTimeout(function () { fif.src = "about:blank"; }, 400);
+    if (lenis) lenis.start();
+  }
+  $$("[data-film]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      fif.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.film + "?autoplay=1&rel=0&playsinline=1";
+      film.classList.add("on"); film.setAttribute("aria-hidden", "false"); body.classList.add("film-on");
+      if (lenis) lenis.stop();
+    });
+  });
+  if (film) {
+    $(".film__x", film).addEventListener("click", closeFilm);
+    $(".film__dim", film).addEventListener("click", closeFilm);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (film.classList.contains("on")) closeFilm(); closeNav(); } });
+  }
+
+  /* ---------- 패럴랙스 ---------- */
+  if (window.gsap && window.ScrollTrigger && !reduce) {
+    $$("[data-parallax]").forEach(function (el) {
+      gsap.fromTo(el, { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
+    });
+    gsap.to(".vis__txt", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom 30%", scrub: true } });
+    gsap.to(".vis__media", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom top", scrub: true } });
+    gsap.from(".roast__txt .tit-en", { xPercent: -12, ease: "none", scrollTrigger: { trigger: ".roast", start: "top bottom", end: "center center", scrub: true } });
+  }
+
+  /* ---------- 스크롤 프레임 시퀀스 ---------- */
+  (function () {
+    var sec = $(".seq"); if (!sec) return;
+    var cv = $(".seq__cv"), ctx = cv.getContext("2d");
+    var N = 121, frames = new Array(N), loaded = 0, cur = -1, want = 0;
+    var caps = $$(".seq__caps li"), bar = $(".seq__bar i");
+    function src(i) { return "assets/seq/f_" + String(i + 1).padStart(3, "0") + ".webp"; }
+    function draw(i) {
+      var im = frames[i];
+      if (!im || !im.complete || !im.naturalWidth) {            // 가장 가까운 로드된 프레임
+        for (var d = 1; d < N; d++) { var a = frames[i - d], b = frames[i + d]; if (a && a.complete && a.naturalWidth) { im = a; break; } if (b && b.complete && b.naturalWidth) { im = b; break; } }
+        if (!im || !im.complete) return;
+      }
+      var cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      var w = im.naturalWidth * s, h = im.naturalHeight * s;
+      ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
+      cur = i;
+    }
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
+      cur = -1; draw(want);
+    }
+    function load(i) {
+      if (frames[i]) return;
+      var im = new Image(); im.decoding = "async";
+      im.onload = function () { loaded++; if (i === want || cur === -1) draw(want); };
+      im.src = src(i); frames[i] = im;
+    }
+    load(0);
+    var started = false;
+    function loadAll() {
+      if (started) return; started = true;
+      var order = []; for (var st = 8; st >= 1; st = st >> 1) for (var i = 0; i < N; i += st) if (order.indexOf(i) < 0) order.push(i);
+      var k = 0; (function next() { for (var c = 0; c < 6 && k < order.length; c++) load(order[k++]); if (k < order.length) setTimeout(next, 60); })();
+    }
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { loadAll(); o.disconnect(); } }, { rootMargin: "150% 0px" }).observe(sec);
+    else loadAll();
+
+    function setP(p) {
+      want = Math.min(N - 1, Math.max(0, Math.round(p * (N - 1))));
+      if (want !== cur) draw(want);
+      var ci = Math.min(caps.length - 1, Math.floor(p * caps.length * 0.999));
+      caps.forEach(function (c, i) { c.classList.toggle("on", i === ci && p > 0.02); });
+      if (bar) bar.style.transform = "scaleY(" + p + ")";
+    }
+    window.addEventListener("resize", size); size();
+    if (reduce) { loadAll(); want = N - 1; return; }
+    if (window.ScrollTrigger) {
+      ScrollTrigger.create({ trigger: sec, start: "top top", end: "bottom bottom", scrub: 0.4, onUpdate: function (s) { setP(s.progress); } });
+    } else {
+      window.addEventListener("scroll", function () { var r = sec.getBoundingClientRect(); setP(Math.min(1, Math.max(0, -r.top / (r.height - window.innerHeight)))); }, { passive: true });
+    }
+    setP(0);
+  })();
+
+  /* ---------- 3D 틸트 카드 ---------- */
+  if (fine && !reduce) $$(".tilt").forEach(function (el) {
+    var host = el.closest(".card") || el;
+    host.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add("live");
+      el.style.setProperty("--ry", ((x - 0.5) * 14).toFixed(2) + "deg");
+      el.style.setProperty("--rx", ((0.5 - y) * 12).toFixed(2) + "deg");
+      el.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+      el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+    });
+    host.addEventListener("pointerleave", function () {
+      el.classList.remove("live"); el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
+    });
+  });
+
+  /* ---------- 원료 ↔ 우림 비교 슬라이더 ---------- */
+  (function () {
+    var s = $(".ba__slider"); if (!s) return;
+    var inp = $("input", s), touched = false;
+    function set(v) { s.style.setProperty("--p", v + "%"); }
+    inp.addEventListener("input", function () { touched = true; set(inp.value); });
+    set(inp.value);
+    if (window.gsap && window.ScrollTrigger && !reduce) {            // 첫 진입 때 한 번 흔들어 조작 가능함을 알림
+      ScrollTrigger.create({ trigger: s, start: "top 65%", once: true, onEnter: function () {
+        var o = { v: 50 };
+        gsap.timeline({ onUpdate: function () { if (!touched) { inp.value = o.v; set(o.v); } } })
+          .to(o, { v: 22, duration: 1.1, ease: "power2.inOut" }).to(o, { v: 70, duration: 1.3, ease: "power2.inOut" }).to(o, { v: 50, duration: 1, ease: "power2.inOut" });
+      } });
+    }
+  })();
+
+  /* ---------- 블렌드 라이브러리: 미리보기 + 드래그 레일 ---------- */
+  (function () {
+    var items = $$(".lib__list li"), track = $(".lib__track"), rail = $(".lib__rail"); if (!track) return;
+    function pic(i) { return "assets/img/lib_" + String(i).padStart(2, "0") + ".jpg"; }
+    var html = "";
+    for (var r = 0; r < 2; r++) items.forEach(function (li) {
+      html += '<figure' + (r ? ' aria-hidden="true"' : "") + '><div class="ph"><img src="' + pic(li.dataset.i) + '" alt="' + (r ? "" : $("em", li).textContent + " 블렌드 원료") + '" loading="lazy" draggable="false"></div><figcaption><b>' + $("span", li).textContent + "</b><span>" + $("em", li).textContent + "</span></figcaption></figure>";
+    });
+    track.innerHTML = html;
+    var x = 0, half = 0, vel = -0.5, drag = false, sx = 0, lx = 0, visible = false;
+    function measure() { half = track.scrollWidth / 2 + 13; }
+    measure(); window.addEventListener("resize", measure); window.addEventListener("load", measure);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(rail); else visible = true;
+    rail.addEventListener("pointerdown", function (e) { drag = true; sx = lx = e.clientX; rail.classList.add("drag"); rail.setPointerCapture(e.pointerId); });
+    rail.addEventListener("pointermove", function (e) { if (!drag) return; var d = e.clientX - lx; lx = e.clientX; x += d; vel = d; });
+    function up() { drag = false; rail.classList.remove("drag"); }
+    rail.addEventListener("pointerup", up); rail.addEventListener("pointercancel", up);
+    (function tick() {
+      if (visible && half) {
+        if (!drag) { x += vel; vel += ((vel < 0 ? -0.5 : 0.5) - vel) * 0.04; if (reduce) vel = 0; }
+        if (x <= -half) x += half; if (x > 0) x -= half;
+        track.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    var peek = $(".lib__peek"), stage = $(".lib__stage");
+    if (peek && fine) {
+      var pimg = $("img", peek), tx = 0, ty = 0, cx = 0, cy = 0, on = false;
+      items.forEach(function (li) {
+        li.addEventListener("pointerenter", function () { pimg.src = pic(li.dataset.i); peek.classList.add("on"); on = true; });
+        li.addEventListener("pointerleave", function () { peek.classList.remove("on"); on = false; });
+      });
+      stage.addEventListener("pointermove", function (e) { var r = stage.getBoundingClientRect(); tx = e.clientX - r.left + 170; ty = e.clientY - r.top; });
+      (function loop() { cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12; if (on || Math.abs(tx - cx) > 0.5) peek.style.left = cx + "px", peek.style.top = cy + "px"; requestAnimationFrame(loop); })();
+    }
+  })();
+
+  window.addEventListener("load", function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+})();

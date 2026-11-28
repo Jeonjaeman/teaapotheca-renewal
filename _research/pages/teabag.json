@@ -1,0 +1,432 @@
+{
+ "title": "SHOP | 단팥차·골든 모과·리얼 허브 아이스티 - 티아포테카",
+ "bgs": [
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20261126/2eb4ab7d40066.jpg\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/a97eb712b5cd4.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/e4cd0cac7eb92.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/12a711b2a64c5.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/b814af4b3b191.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/998e78dd5057a.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/4c55d54fc4b26.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/7614c4f84257c.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20261126/2eb4ab7d40066.jpg\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/a97eb712b5cd4.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/e4cd0cac7eb92.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/12a711b2a64c5.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/b814af4b3b191.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/998e78dd5057a.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/4c55d54fc4b26.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/7614c4f84257c.png\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20261126/2eb4ab7d40066.jpg\")",
+   "w": 298,
+   "h": 533
+  },
+  {
+   "bg": "https://cdn.imweb.me/thumbnail/20230421/a97eb712b5cd4.png\")",
+   "w": 298,
+   "h": 533
+  }
+ ],
+ "imgs": [
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230428/0e04fbf4f8357.png",
+   "alt": "티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티",
+   "w": 210,
+   "h": 210
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230428/0e04fbf4f8357.png",
+   "alt": "티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티",
+   "w": 210,
+   "h": 210
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20261126/9c7bcbc63cd843e2.jpg",
+   "alt": "단팥차 Danpatt",
+   "w": 750,
+   "h": 750
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20261126/f7f76cfc698d4038.jpg",
+   "alt": "골든 모과 #24 Golden Mogwa",
+   "w": 750,
+   "h": 750
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230526/f217eb2924993.jpg",
+   "alt": "프룻 딜라잇 Fruit Delight",
+   "w": 750,
+   "h": 750
+  },
+  {
+   "src": "https://cdn.imweb.me/thumbnail/20230526/aeca99d86f4ab.jpg",
+   "alt": "스피릿 오브 아마존 Spirit of Amazon",
+   "w": 750,
+   "h": 750
+  }
+ ],
+ "links": [
+  [
+   "클래스 예약",
+   "https://teaapotheca.com/classtime"
+  ],
+  [
+   "클래스 예약",
+   "https://teaapotheca.com/classtime"
+  ],
+  [
+   "로그아웃",
+   "https://teaapotheca.com/logout.cm?back_url=L3RlYWJhZw%3D%3D"
+  ],
+  [
+   "HOME",
+   "https://teaapotheca.com/index"
+  ],
+  [
+   "ABOUT",
+   "https://teaapotheca.com/About"
+  ],
+  [
+   "SHOP",
+   "https://teaapotheca.com/teabag"
+  ],
+  [
+   "Iced tea bag",
+   "https://teaapotheca.com/26"
+  ],
+  [
+   "tea bag box",
+   "https://teaapotheca.com/teabagbox"
+  ],
+  [
+   "Gift Set",
+   "https://teaapotheca.com/md"
+  ],
+  [
+   "TEA CLASS",
+   "https://teaapotheca.com/teaclass"
+  ],
+  [
+   "신청하기",
+   "https://teaapotheca.com/teaclasscontact"
+  ],
+  [
+   "Class Time",
+   "https://teaapotheca.com/classtime"
+  ],
+  [
+   "COMMUNITY",
+   "https://teaapotheca.com/community"
+  ],
+  [
+   "Notice",
+   "https://teaapotheca.com/notice"
+  ],
+  [
+   "Q&A",
+   "https://teaapotheca.com/community-QnA"
+  ],
+  [
+   "비즈니스 문의",
+   "https://teaapotheca.com/b2b"
+  ],
+  [
+   "B2B",
+   "https://teaapotheca.com/29"
+  ],
+  [
+   "tea bag",
+   "https://teaapotheca.com/30"
+  ],
+  [
+   "blended tea",
+   "https://teaapotheca.com/31"
+  ],
+  [
+   "한국어",
+   "https://teaapotheca.com/?redirect=no"
+  ],
+  [
+   "티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티",
+   "https://teaapotheca.com/"
+  ],
+  [
+   "HOME",
+   "https://teaapotheca.com/index"
+  ],
+  [
+   "ABOUT",
+   "https://teaapotheca.com/About"
+  ],
+  [
+   "SHOP",
+   "https://teaapotheca.com/teabag"
+  ],
+  [
+   "TEA CLASS",
+   "https://teaapotheca.com/teaclass"
+  ],
+  [
+   "COMMUNITY",
+   "https://teaapotheca.com/community"
+  ],
+  [
+   "B2B",
+   "https://teaapotheca.com/29"
+  ],
+  [
+   "HOME",
+   "https://teaapotheca.com/index"
+  ],
+  [
+   "ABOUT",
+   "https://teaapotheca.com/About"
+  ],
+  [
+   "SHOP",
+   "https://teaapotheca.com/teabag"
+  ],
+  [
+   "Iced tea bag",
+   "https://teaapotheca.com/26"
+  ],
+  [
+   "tea bag box",
+   "https://teaapotheca.com/teabagbox"
+  ],
+  [
+   "Gift Set",
+   "https://teaapotheca.com/md"
+  ],
+  [
+   "TEA CLASS",
+   "https://teaapotheca.com/teaclass"
+  ],
+  [
+   "신청하기",
+   "https://teaapotheca.com/teaclasscontact"
+  ],
+  [
+   "Class Time",
+   "https://teaapotheca.com/classtime"
+  ],
+  [
+   "COMMUNITY",
+   "https://teaapotheca.com/community"
+  ],
+  [
+   "Notice",
+   "https://teaapotheca.com/notice"
+  ],
+  [
+   "Q&A",
+   "https://teaapotheca.com/community-QnA"
+  ],
+  [
+   "비즈니스 문의",
+   "https://teaapotheca.com/b2b"
+  ],
+  [
+   "B2B",
+   "https://teaapotheca.com/29"
+  ],
+  [
+   "tea bag",
+   "https://teaapotheca.com/30"
+  ],
+  [
+   "blended tea",
+   "https://teaapotheca.com/31"
+  ],
+  [
+   "장바구니",
+   "https://teaapotheca.com/shop_cart"
+  ],
+  [
+   "site search",
+   "https://teaapotheca.com/teabag#"
+  ],
+  [
+   "KR",
+   "https://teaapotheca.com/teabag#"
+  ],
+  [
+   "EN",
+   "https://teaapotheca.com/teabag#"
+  ],
+  [
+   "tea Apotheca",
+   "https://teaapotheca.com/"
+  ],
+  [
+   "장바구니0",
+   "https://teaapotheca.com/shop_cart"
+  ],
+  [
+   "site search",
+   "https://teaapotheca.com/teabag#"
+  ],
+  [
+   "KR",
+   "https://teaapotheca.com/teabag#"
+  ],
+  [
+   "EN",
+   "https://teaapotheca.com/teabag#"
+  ],
+  [
+   "HOME",
+   "https://teaapotheca.com/index"
+  ],
+  [
+   "ABOUT",
+   "https://teaapotheca.com/About"
+  ],
+  [
+   "SHOP",
+   "https://teaapotheca.com/teabag"
+  ],
+  [
+   "TEA CLASS",
+   "https://teaapotheca.com/teaclass"
+  ],
+  [
+   "COMMUNITY",
+   "https://teaapotheca.com/community"
+  ],
+  [
+   "B2B",
+   "https://teaapotheca.com/29"
+  ],
+  [
+   "HOT · 특허 로스팅\n\nDanpatt\n단팥차 · 15티백\n\n구운 국산 ",
+   "https://teaapotheca.com/shop_view/?idx=44"
+  ],
+  [
+   "HOT & ICED\n\nGolden Mogwa #24\n골든 모과 #24 ·",
+   "https://teaapotheca.com/shop_view/?idx=60"
+  ],
+  [
+   "ICED TEA BAG\n\nFruit Delight\n프룻 딜라잇 · 리얼 ",
+   "https://teaapotheca.com/shop_view/?idx=37"
+  ],
+  [
+   "ICED TEA BAG\n\nSpirit of Amazon\n스피릿 오브 아마",
+   "https://teaapotheca.com/shop_view/?idx=38"
+  ],
+  [
+   "SNS 바로가기",
+   "https://teaapotheca.com/teabag"
+  ],
+  [
+   "HOME",
+   "https://teaapotheca.com/index"
+  ],
+  [
+   "ABOUT",
+   "https://teaapotheca.com/About"
+  ],
+  [
+   "SHOP",
+   "https://teaapotheca.com/teabag"
+  ],
+  [
+   "TEA CLASS",
+   "https://teaapotheca.com/teaclass"
+  ],
+  [
+   "COMMUNITY",
+   "https://teaapotheca.com/community"
+  ],
+  [
+   "B2B",
+   "https://teaapotheca.com/29"
+  ],
+  [
+   "teaapotheca@naver.com",
+   "mailto:teaapotheca@naver.com"
+  ],
+  [
+   "soyounlee03@gmail.com",
+   "mailto:soyounlee03@gmail.com"
+  ],
+  [
+   "@teaapotheca",
+   "https://www.instagram.com/teaapotheca"
+  ],
+  [
+   "@masterteana",
+   "https://www.instagram.com/masterteana"
+  ],
+  [
+   "카카오톡 문의",
+   "https://pf.kakao.com/_VlxgvX/chat"
+  ]
+ ],
+ "text": "회원 혜택 · 12월 31일까지 모든 주문에 단팥차 티백 2개 증정 · 사진 구매평 적립금 1,000원 · 원데이 클래스 5,000원 쿠폰클래스 예약\n×\n티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티\nHOMEABOUTSHOPTEA CLASSCOMMUNITYB2B\n\t\nLogin\nRegister\n장바구니\nsite search\nKR\n|\nEN\nSHOP\n\nSIGNATURE BLENDS\n\n티아포테카 제품\n\nHOT · 특허 로스팅\n\nDanpatt\n단팥차 · 15티백\n\n구운 국산 팥과 나한과, 설탕 없이 달큰한 한 잔\n\n25,000원\n\nHOT & ICED\n\nGolden Mogwa #24\n골든 모과 #24 · 15티백\n\n모과·유자·생강·강황, 가볍고 향긋한 금빛 한 잔\n\n25,000원\n\nICED TEA BAG\n\nFruit Delight\n프룻 딜라잇 · 리얼 허브 아이스티\n\n히비스커스와 과일이 어우러진 루비빛 아이스티\n\n25,000원\n\nICED TEA BAG\n\nSpirit of Amazon\n스피릿 오브 아마존 · 리얼 허브 아이스티\n\n루이보스·허니부시, 달큰하고 둥근 트로피컬 아이스티\n\n25,000원\n\nHERBAL INFUSION\n\n티아포테카 블렌드\n\nGolden Mogwa #24 골든 모과 #24\n모과와 유자껍질, 생강에 강황을 더해 금빛으로 우러나는 블렌딩 티입니다. 가볍고 향긋한 단맛이 특징입니다.\n\nPurple Breeze 퍼플 브리즈\n부드러운 라벤더 향과 베리류의 단맛이 어우러진 허벌 인퓨전입니다. 하루를 차분하게 마무리하는 저녁 시간에 잘 어울립니다.\n\nCitric Rose Garden 시트릭 로즈가든\n제주 진피의 상큼한 시트러스 향에 청량함을 더한 티 블렌드입니다. 기름진 식사 후 입안을 산뜻하게 정돈해 줍니다.\n\nAll about Lotus 올 어바웃 로터스\n연꽃잎, 연꽃술, 연근까지 연의 모든 것을 블렌딩한 허벌 인퓨전입니다. 은은하고 차분한 향이 특징입니다.\n\nJujube Cinnamon 쥬쥬브 시나몬\n은은한 달콤함이 감도는 시나몬과 대추, 생강이 어우러져 향긋하고 따뜻한 허브 블렌딩 티입니다.\n\nSpirit of Amazon 스피릿 오브 아마존\n부드러운 루이보스와 허니부시에 열대 과일의 풍미를 더한 허벌 인퓨전입니다. 카페인이 없어 누구나 편하게 즐기기 좋습니다.\n\nFruit Delight 프룻 딜라잇\n과일의 자연스러운 단맛과 신맛에 플로럴한 아로마가 더해진 허벌 인퓨전입니다.\n\nVital Mint 바이탈 민트\n청량하고 상큼한 느낌의 허벌 인퓨전입니다. 식사 후 입안을 산뜻하게 정돈해 줍니다.\n\nGolden Mogwa #24 골든 모과 #24\n모과와 유자껍질, 생강에 강황을 더해 금빛으로 우러나는 블렌딩 티입니다. 가볍고 향긋한 단맛이 특징입니다.\n\nPurple Breeze 퍼플 브리즈\n부드러운 라벤더 향과 베리류의 단맛이 어우러진 허벌 인퓨전입니다. 하루를 차분하게 마무리하는 저녁 시간에 잘 어울립니다.\n\nCitric Rose Garden 시트릭 로즈가든\n제주 진피의 상큼한 시트러스 향에 청량함을 더한 티 블렌드입니다. 기름진 식사 후 입안을 산뜻하게 정돈해 줍니다.\n\nAll about Lotus 올 어바웃 로터스\n연꽃잎, 연꽃술, 연근까지 연의 모든 것을 블렌딩한 허벌 인퓨전입니다. 은은하고 차분한 향이 특징입니다.\n\nJujube Cinnamon 쥬쥬브 시나몬\n은은한 달콤함이 감도는 시나몬과 대추, 생강이 어우러져 향긋하고 따뜻한 허브 블렌딩 티입니다.\n\nSpirit of Amazon 스피릿 오브 아마존\n부드러운 루이보스와 허니부시에 열대 과일의 풍미를 더한 허벌 인퓨전입니다. 카페인이 없어 누구나 편하게 즐기기 좋습니다.\n\nFruit Delight 프룻 딜라잇\n과일의 자연스러운 단맛과 신맛에 플로럴한 아로마가 더해진 허벌 인퓨전입니다.\n\nVital Mint 바이탈 민트\n청량하고 상큼한 느낌의 허벌 인퓨전입니다. 식사 후 입안을 산뜻하게 정돈해 줍니다.\n\nGolden Mogwa #24 골든 모과 #24\n모과와 유자껍질, 생강에 강황을 더해 금빛으로 우러나는 블렌딩 티입니다. 가볍고 향긋한 단맛이 특징입니다.\n\nPurple Breeze 퍼플 브리즈\n부드러운 라벤더 향과 베리류의 단맛이 어우러진 허벌 인퓨전입니다. 하루를 차분하게 마무리하는 저녁 시간에 잘 어울립니다.\n\nHOME\nABOUT\nSHOP\nTEA CLASS\nCOMMUNITY\nB2B\n티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티\n\n고객센터 043-715-1541 (평일 10:00–16:00) · teaapotheca@naver.com\n\n비즈니스·제휴 soyounlee03@gmail.com\n\nInstagram @teaapotheca · 블렌더 @masterteana\n\n상호명: 조인젠블렌드대표자: 이소연사업장주소: 충북 청주시 흥덕구 옥산면 가락길 60 (가락리, 흥덕코오롱하늘채아파트)연락처: 0437151541사업자등록번호: 834-18-02099통신판매업신고번호: 2024-충북청주-1731대표자 이메일: teaapotheca@naver.com호스팅 제공자: (주)아임웹\n\nCopyright ⓒ 2026 티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티 All rights reserved.\n카카오톡 문의"
+}

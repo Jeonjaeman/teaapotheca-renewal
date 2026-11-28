@@ -1,0 +1,64 @@
+# 티아포테카 tea Apotheca — 리뉴얼 시안
+
+현 사이트(https://teaapotheca.com, 아임웹)의 **내용은 그대로 두고** 디자인과 구성만 새로 짠 메인 페이지 시안입니다.
+레퍼런스는 코르디아 서울드래곤시티(https://cordia.co.kr)입니다.
+
+- 정적 사이트: `index.html` · `css/style.css` · `js/main.js` · `js/leaves.js`
+- 로컬 실행: `python -m http.server 4173` 후 http://localhost:4173
+
+## 1. 현 사이트 분석 (2026-11-28 수집)
+
+| 항목 | 내용 |
+|---|---|
+| 플랫폼 | 아임웹 쇼핑몰 (회원·장바구니·결제·게시판 포함) |
+| 색 | 네이비 `#1f2533` · 골드 `#e8c98e` · 아이보리 `#f3efe6` |
+| 글꼴 | Libre Baskerville + 나눔스퀘어 |
+| 메뉴 | HOME · ABOUT · SHOP(Iced tea bag / tea bag box / Gift Set) · TEA CLASS(신청하기 / Class Time) · COMMUNITY(Notice / Q&A) · B2B |
+| 메인 영상 | 유튜브 3편 — 가로 `NLeZOdhKeMc`(달빛 아래, 잎을 문 호랑이), 세로 무음 `Gn0VkexIFtw`, 단팥차 `zYRbbfXxmgQ` |
+| 메인 구성 | 히어로 영상 → 신뢰 띠 3칸 → OUR STORY → 대표 블렌드 4종 → 원데이 클래스 → B2B → 블렌드 라이브러리 13종 → 인스타그램 → 푸터 |
+
+수집 원본은 `_research/pages/*.json`(15개 페이지 본문·이미지·링크)에 있습니다.
+
+## 2. 레퍼런스(cordia.co.kr) 분석
+
+| 항목 | 확인한 내용 |
+|---|---|
+| 기반 | 그누보드 + jQuery 1.12, GSAP 3.12.5 + ScrollTrigger, Locomotive Scroll, Swiper, Vimeo Player |
+| 스크롤 | Locomotive `lerp 0.03`(모바일 0.1)의 아주 느린 관성 스크롤, ScrollTrigger는 scrollerProxy로 연결 |
+| 히어로 | Vimeo 배경 영상(무음·반복) 전체 화면, 재생 시작 시 `body.open`으로 문구 등장, TEASER FILM 팝업 |
+| 등장 모션 | `.mo[data-trigger]` 요소가 화면 0.8 지점에 오면 `active` — 줄 단위 마스크, 실선이 그어지는 연출 |
+| 타이포 | 영문 세리프(이탤릭 혼용) 대제목 + 명조 한글 제목 + Pretendard 본문, 제목 다수를 SVG로 처리 |
+| 레이아웃 | 가운데 로고 + 좌우 메뉴 + 실선 헤더, 세로쓰기 라벨, 전폭 CG 위 목록, 비교 슬라이더, 2단 정보, 큰 로고 푸터 |
+| 색 | 따뜻한 베이지 바탕 + 검정 실선 |
+| three.js · 프레임 스크롤 | **쓰지 않습니다.** 캔버스 0개, WebGL 없음 — 입체감은 CG 이미지와 느린 스크롤에서 나옵니다 |
+
+## 3. 시안 구성
+
+| # | 섹션 | 내용(기존 문구 유지) | 연출 |
+|---|---|---|---|
+| 1 | 히어로 | 옛것에 현재를 블렌딩하다 | **고객 제작 영상 유지** — 가로 화면은 가로 영상, 세로 화면은 세로 영상. BRAND FILM 팝업(소리 포함) |
+| 2 | 신뢰 띠 | MASTER / SINCE 2004 / B2B | 순차 등장 |
+| 3 | OUR STORY | 한 잔의 차가 하루의 쉼표가 되도록 | 줄 마스크, 실선 드로잉 |
+| 4 | 전폭 이미지 | 익숙한 재료 문구 | 패럴랙스 |
+| 5 | 블렌더 | ABOUT 페이지 인사말, 대한명인 정보 | 실제 인물 사진 클립 등장 |
+| 6 | TEAOLOGY | 손끝에서 완성되는 블렌딩 | **스크롤 프레임 시퀀스**(121프레임 캔버스) |
+| 7 | SIGNATURE BLENDS | 대표 4종·가격·상세 링크 | 3D 틸트 + 반사광 |
+| 8 | Danpatt | 특허 로스팅 단팥차 | 전폭 이미지, DANPATT FILM 팝업 |
+| 9 | Golden Mogwa #24 | 제품 설명 | 원료 ↔ 우림 **비교 슬라이더** |
+| 10 | BLEND LIBRARY | 13종 이름 | **three.js 찻잎**, 이름에 올리면 원료 사진, 드래그 레일 |
+| 11 | ONE-DAY CLASS | 일정·장소·정원·수강료 | 2단, 정보 표 |
+| 12 | B2B | 납품 안내, 4개 항목 | 유리 카드 틸트 |
+| 13 | 인스타그램 · 푸터 | 계정, 사업자 정보 | — |
+
+쇼핑·로그인·게시판 링크는 현 사이트(teaapotheca.com) 주소로 연결됩니다.
+
+## 4. 이미지·영상 출처
+
+| 파일 | 출처 |
+|---|---|
+| `assets/img/p_*.jpg`, `lib_*.jpg`, `blender.jpg`, `logo.png`, `hero_poster.jpg`, `assets/insta/*` | 현 사이트·인스타그램의 기존 자료 |
+| `assets/img/story·library·before·after·class·b2b·roast.webp` | sunra(nano-banana-pro, 2K) 생성 |
+| `assets/seq/f_001~121.webp` | sunra(seedance-2.0, 1080p 6초) 영상에서 추출 |
+| 히어로·필름 영상 | 고객 유튜브 영상 임베드 |
+
+sunra 생성물은 분위기용 연출 컷이며, 제품 사진은 모두 기존 실물 사진입니다.
