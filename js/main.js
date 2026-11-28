@@ -50,6 +50,26 @@
   Promise.all([minT, imgT]).then(open);
   setTimeout(open, 4500);
 
+  /* ---------- 아임웹 삽입: 기본 헤더 대신 시안 헤더를 쓰고, 로그인·장바구니 상태만 가져옴 ---------- */
+  if (window.TA_EMBED) (function () {
+    var root = $(".ta-root"), promo = document.getElementById("ta-promo");
+    function setPromo() { root.style.setProperty("--promo", (promo && promo.offsetParent !== null ? Math.round(promo.getBoundingClientRect().height) : 0) + "px"); }
+    setPromo(); window.addEventListener("resize", setPromo);
+    if (promo && window.ResizeObserver) new ResizeObserver(setPromo).observe(promo);
+    var logged = body.classList.contains("loggedin");
+    $$('[data-ta="login"]').forEach(function (a) {
+      if (logged) { a.textContent = "LOGOUT"; a.href = "/logout.cm?back_url=" + encodeURIComponent(btoa(location.pathname)); return; }
+      a.addEventListener("click", function (e) {
+        var n = $$("#doz_header_wrap a").filter(function (x) { return /openLogin/.test(x.getAttribute("onclick") || ""); })[0];
+        if (!n) return;
+        e.preventDefault(); closeNav(); n.click();
+      });
+    });
+    var badge = document.querySelector("._shop_cart_badge_cnt_wrap");
+    function cart() { var n = badge ? parseInt(badge.textContent, 10) || 0 : 0; $$('[data-ta="cart"] i').forEach(function (i) { i.textContent = n ? " (" + n + ")" : ""; }); }
+    cart(); if (badge && window.MutationObserver) new MutationObserver(cart).observe(badge, { childList: true, characterData: true, subtree: true });
+  })();
+
   /* ---------- 혜택 띠 ---------- */
   var px = $(".promo__x");
   try { if (sessionStorage.getItem("ta_promo_x")) body.classList.add("promo-off"); } catch (e) {}

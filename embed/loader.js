@@ -11,6 +11,12 @@
   var page = mount.dataset.page || "main";
   var v = "?v=" + (mount.dataset.v || new Date().toISOString().slice(0, 13));
   window.TA_BASE = base; window.TA_EMBED = true;
+  if (mount.dataset.chrome !== "native") {             // 아임웹 기본 헤더·푸터를 이 페이지에서만 숨김 (깜빡임 없이 바로)
+    document.body.classList.add("ta-on");
+    var st = document.createElement("style");
+    st.textContent = "body.ta-on #doz_header_wrap,body.ta-on #doz_footer_wrap{display:none!important}";
+    document.head.appendChild(st);
+  }
 
   function css(href) { return new Promise(function (r) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = r; l.onerror = r; document.head.appendChild(l); }); }
   function js(src, mod) { return new Promise(function (r) { var s = document.createElement("script"); if (mod) s.type = "module"; s.src = src; s.onload = r; s.onerror = r; document.body.appendChild(s); }); }

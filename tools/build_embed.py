@@ -46,7 +46,7 @@ def scope_sel(s):
     if s.startswith("body"):
         m = re.match(r"(body[^\s]*)\s*(.*)", s)
         head, rest = m.group(1), m.group(2)
-        if any(k in head for k in ("is-loading", "nav-on", "promo-off")):
+        if any(k in head for k in ("is-loading", "promo-off")):
             return None
         return f"{head} .ta-root {rest}".strip() if rest else head
     return ".ta-root " + s
@@ -80,15 +80,20 @@ GUARD = """/* tea Apotheca — 아임웹 삽입용 (자동 생성: tools/build_e
 .ta-root img{vertical-align:top;border:0}
 .ta-root button{appearance:none;-webkit-appearance:none;border-radius:0;line-height:inherit}
 .ta-root canvas{display:block}
+body.ta-on #doz_header_wrap,body.ta-on #doz_footer_wrap{display:none!important}
+body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
 """
 io.open("embed/ta.css", "w", encoding="utf-8", newline="\n").write(GUARD + scope(src) + "\n.ta-root.ta-root{--promo:0px}\n")
 
 # ---------------------------------------------------------------- 본문 조각
 html = io.open("index.html", encoding="utf-8").read()
 film = re.search(r'<div class="film".*?\n</div>\n', html, re.S).group(0)
+head_ = re.search(r'<header class="hd">.*?</header>\n', html, re.S).group(0)
+mnav = re.search(r'<div class="mnav".*?\n</div>\n', html, re.S).group(0)
+foot = re.search(r'<footer class="ft">.*?</footer>\n', html, re.S).group(0)
 main = re.search(r'<main id="top">(.*?)</main>', html, re.S).group(1)
-frag = f'<div class="ta-root" id="top">\n{film}{main}</div>\n'
-LINKS = {"about.html": "/About", "shop.html": "/teabag", "class.html#pro": "/teaclasscontact", "class.html": "/teaclass", "b2b.html": "/b2b", "community.html": "/community", "index.html": "/"}
+frag = f'<div class="ta-root" id="top">\n{head_}{mnav}{film}{main}{foot}</div>\n'
+LINKS = {"about.html": "/About", "shop.html": "/teabag", "class.html#pro": "/teaclasscontact", "class.html": "/teaclass", "b2b.html": "/29", "community.html": "/community", "index.html": "/"}
 for k, v in LINKS.items():
     frag = frag.replace(f'href="{k}"', f'href="{v}"')
 frag = frag.replace(f'href="{SITE}/', 'href="/')            # 같은 사이트 안에서는 상대 주소
@@ -101,12 +106,13 @@ test = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
 <title>아임웹 삽입 점검</title>
 <link rel="stylesheet" href="{V}site/bootstrap.css"><link rel="stylesheet" href="{V}im_component.css"><link rel="stylesheet" href="{V}site/site.css"><link rel="stylesheet" href="{V}site/site2.css"><link rel="stylesheet" href="{V}tailwind.css">
 </head><body>
-<header style="position:sticky;top:0;z-index:30;height:70px;background:#1f2533;color:#e8c98e;display:flex;align-items:center;justify-content:center;font:14px sans-serif">아임웹 기본 헤더 자리 (흉내)</header>
+<div id="ta-promo" style="height:39px;background:#1f2533;color:#e8c98e;font:12px sans-serif;display:flex;align-items:center;justify-content:center">기존 혜택 띠 자리 (흉내)</div>
+<header id="doz_header_wrap" style="height:70px;background:#fff;display:flex;gap:20px;align-items:center;justify-content:center;font:14px sans-serif">아임웹 기본 헤더 (숨겨져야 함) <a href="javascript:;" onclick="window.__loginOpened=1;/*openLogin*/">Login</a> <a href="/shop_cart">장바구니<sup class="badge _shop_cart_badge_cnt_wrap">3</sup></a></header>
 <main><div class="section_wrap"><div class="inside"><div class="widget">
 <div id="ta-mount" data-page="main"></div>
 <script src="loader.js"></script>
 </div></div></div></main>
-<footer style="padding:60px;background:#f3efe6;font:13px sans-serif;text-align:center">아임웹 기본 푸터 자리 (흉내)</footer>
+<footer id="doz_footer_wrap" style="padding:60px;background:#f3efe6;font:13px sans-serif;text-align:center">아임웹 기본 푸터 자리 (흉내)</footer>
 </body></html>
 """
 io.open("embed/test.html", "w", encoding="utf-8", newline="\n").write(test)

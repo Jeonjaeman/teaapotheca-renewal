@@ -134,6 +134,12 @@ body.nav-on .mnav{clip-path:inset(0);visibility:visible}
 .mnav a{display:block;font-family:var(--en);font-size:32px;letter-spacing:.06em;padding:12px 0;transform:translateY(110%);transition:transform .9s var(--ease)}
 body.nav-on .mnav a{transform:none}
 .mnav li:nth-child(2) a{transition-delay:.05s}.mnav li:nth-child(3) a{transition-delay:.1s}.mnav li:nth-child(4) a{transition-delay:.15s}.mnav li:nth-child(5) a{transition-delay:.2s}.mnav li:nth-child(6) a{transition-delay:.25s}.mnav li:nth-child(7) a{transition-delay:.3s}
+.mnav{overflow-y:auto}
+@media(max-height:700px){.mnav{justify-content:flex-start;padding-top:96px}.mnav a{font-size:25px;padding:8px 0}}
+.mnav li.sm{display:flex;gap:26px;border-bottom:0;margin-top:14px}
+.mnav li.sm a{font-family:var(--sans);font-size:12px;letter-spacing:.24em;color:var(--gold)}
+.mnav li:nth-child(8) a{transition-delay:.35s}
+.hd__nav a i,.mnav a i{font-style:normal}
 .mnav p{margin-top:28px;font-size:12px;color:var(--gold);letter-spacing:.06em}
 
 /* ---------- HERO ---------- */
@@ -343,6 +349,8 @@ body.open .vis__media{transform:scale(1)}
 .ft a:hover{color:var(--brass)}
 .ft .biz{margin-top:14px;line-height:1.9;font-size:11.5px}
 .ft .biz i{font-style:normal;opacity:.4;margin:0 4px}
+.ft .pol{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:11.5px}
+.ft .pol b{font-weight:600}
 .ft .copy{font-size:11px;opacity:.7;margin-top:6px}
 .ft__logo{display:grid;justify-items:center;gap:6px;color:#b6a98f;padding:0 clamp(10px,4vw,70px)}
 .ft__logo p{font-family:var(--en);font-size:15px}
