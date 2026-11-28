@@ -5,7 +5,7 @@
    끄려면 LIVE 를 false 로 바꿔 올리면 됩니다. 미리보기: 브라우저 콘솔에서 localStorage.ta_site="1" (끄기 "0"). */
 (function () {
   "use strict";
-  var LIVE = false;
+  var LIVE = true;
   var me = document.currentScript;
   if (!me || window.TA_SITE) return;
   window.TA_SITE = 1;
