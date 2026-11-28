@@ -77,20 +77,23 @@
 
 sunra 생성물은 분위기용 연출 컷이며, 제품 사진은 모두 기존 실물 사진입니다.
 
-## 5. 아임웹 적용 (2026-11-29)
+## 5. 아임웹 적용 (2026-11-29 실제 반영)
 
-운영 중인 아임웹 사이트에는 메뉴에 보이지 않는 숨김 페이지로 먼저 올렸습니다. 기존 메인과 메뉴는 그대로입니다.
+리뉴얼을 실제 사이트에 반영하고, 기존 페이지는 숨김 페이지(OLD)로 보관했습니다.
 
-| 페이지 | 주소 |
-|---|---|
-| 메인 | https://teaapotheca.com/renewal |
-| ABOUT | https://teaapotheca.com/renewal-about |
-| SHOP | https://teaapotheca.com/renewal-shop |
-| TEA CLASS | https://teaapotheca.com/renewal-class |
-| B2B | https://teaapotheca.com/renewal-b2b |
-| COMMUNITY | https://teaapotheca.com/renewal-community |
+| 메뉴 | 주소 | 내용 |
+|---|---|---|
+| HOME | `/` | 리뉴얼 메인 |
+| ABOUT | `/About` | 리뉴얼 ABOUT |
+| SHOP | `/teabag` | 리뉴얼 SHOP |
+| TEA CLASS 안내 | `/teaclass` | 리뉴얼 클래스 안내 → 신청하기(`/teaclasscontact`) · Class Time(`/classtime`) |
+| COMMUNITY 안내 | `/community` | 리뉴얼 커뮤니티 안내 → Notice(`/notice`) · Q&A(`/community-QnA`) · 비즈니스 문의(`/b2b`) |
+| B2B 안내 | `/business` | 리뉴얼 납품 안내 → 도매(`/29` `/30` `/31`, 로그인 필요) |
+| 보관 | `/old-home` `/old-about` `/old-shop` | 기존 페이지 원본 (메뉴 숨김 · 검색 차단) |
 
-- 각 페이지에는 코드 위젯 하나만 있고, 내용은 `embed/loader.js`가 주소를 보고 `embed/<페이지>.html`·`embed/ta.css`·`js/main.js`를 불러옵니다.
-- 고칠 때: 원본(`index.html`, `tools/build_sub.py`, `css/style.css`, `js/main.js`)을 고치고 `python tools/build_sub.py && python tools/build_embed.py` 후 푸시하면 반영됩니다. 아임웹은 다시 만지지 않습니다.
-- 아임웹 기본 헤더·푸터는 이 페이지들에서만 숨기고 시안 헤더·푸터를 씁니다. 로그인 창과 장바구니 수량은 아임웹 기능에 연결돼 있습니다.
-- 최종 교체 때는 `tools/build_embed.py`의 `ROUTE` 표(페이지 주소)를 실제 메뉴 주소로 바꿉니다.
+- **본문은 아임웹 코드 위젯에 직접 들어 있습니다**(검색엔진이 읽을 수 있음). 붙여 넣을 코드는 `embed/widget/<페이지>.txt`. 문구를 고치면 `python tools/build_sub.py && python tools/build_embed.py` 후 해당 txt를 위젯에 다시 붙여 넣고 게시합니다.
+- 스타일·스크립트·이미지는 `demo.tengtengsoft.kr/teaapotheca-renewal/`에서 불러옵니다. 디자인·동작 수정은 푸시만으로 반영됩니다.
+- 신청서·달력·게시판·도매 페이지는 아임웹 기능을 그대로 두고, 맨 아래 코드 위젯(`embed/widget/chrome-*.txt`)이 시안 헤더·타이틀·푸터를 붙입니다.
+- 아임웹 기본 헤더·푸터는 코드 위젯이 있는 페이지에서만 숨깁니다. 상품 상세·장바구니·로그인·SHOP 하위 분류 페이지는 기존 모양 그대로입니다.
+- 원복: 디자인 모드 메뉴 목록에서 HOME→임의 이름, OLD HOME→`HOME`/`index`(숨김 해제)로 되돌리고 게시합니다. ABOUT·SHOP도 같은 방식입니다.
+- 페이지 주소 표는 `tools/build_embed.py`의 `ROUTE`입니다.
