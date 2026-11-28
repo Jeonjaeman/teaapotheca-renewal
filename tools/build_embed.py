@@ -84,8 +84,8 @@ body.ta-on #doz_header_wrap,body.ta-on #doz_footer_wrap{display:none!important}
 body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
 #ta-mount:not(.ta-ready){background:#131a2b;min-height:60vh}
 #ta-mount:not(.ta-ready)>.ta-root{visibility:hidden;max-height:100vh;overflow:hidden}
-.ta-root .subvis--s{height:min(54svh,540px);min-height:360px}
-.ta-root .subvis--s .subvis__en{font-size:clamp(44px,6.6vw,108px)}
+.ta-root .subvis.subvis--s{height:min(54svh,540px);min-height:360px}
+.ta-root .subvis.subvis--s .subvis__en{font-size:clamp(44px,6.6vw,108px)}
 .ta-root .ta-hero2{display:none!important}
 body.ta-chrome{background:#efe9df}
 body.ta-chrome main{padding-bottom:clamp(60px,8vw,120px)}
