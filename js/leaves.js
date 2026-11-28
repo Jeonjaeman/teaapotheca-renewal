@@ -1,5 +1,5 @@
 // tea Apotheca — 블렌드 라이브러리 위에 떠다니는 찻잎 (three.js, 깊이감 있는 인스턴스 메시)
-import * as THREE from "three";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const cv = document.querySelector(".lib__gl");
 const stage = document.querySelector(".lib__stage");

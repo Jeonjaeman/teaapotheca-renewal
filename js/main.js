@@ -4,6 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var body = document.body;
+  var BASE = window.TA_BASE || "";            // 아임웹 삽입 시 자산 절대 경로
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
 
@@ -62,8 +63,9 @@
   var hd = $(".hd"), lastY = 0;
   function onScroll() {
     var y = window.scrollY;
-    hd.classList.toggle("bl", y > 60);
     body.classList.toggle("scrolled", y > window.innerHeight * 0.6);
+    if (!hd) { lastY = y; return; }
+    hd.classList.toggle("bl", y > 60);
     var seq = $(".seq"), inSeq = false;
     if (seq) { var r = seq.getBoundingClientRect(); inSeq = r.top < 10 && r.bottom > window.innerHeight * 0.6; }
     hd.classList.toggle("hide", (y > 500 && y > lastY + 2 && !body.classList.contains("nav-on")) || inSeq);
@@ -183,7 +185,7 @@
     var cv = $(".seq__cv"), ctx = cv.getContext("2d");
     var N = 121, frames = new Array(N), loaded = 0, cur = -1, want = 0;
     var caps = $$(".seq__caps li"), bar = $(".seq__bar i");
-    function src(i) { return "assets/seq/f_" + String(i + 1).padStart(3, "0") + ".webp"; }
+    function src(i) { return BASE + "assets/seq/f_" + String(i + 1).padStart(3, "0") + ".webp"; }
     function draw(i) {
       var im = frames[i];
       if (!im || !im.complete || !im.naturalWidth) {            // 가장 가까운 로드된 프레임
@@ -268,7 +270,7 @@
   /* ---------- 블렌드 라이브러리: 미리보기 + 드래그 레일 ---------- */
   (function () {
     var items = $$(".lib__list li"), track = $(".lib__track"), rail = $(".lib__rail"); if (!track) return;
-    function pic(i) { return "assets/img/lib_" + String(i).padStart(2, "0") + ".jpg"; }
+    function pic(i) { return BASE + "assets/img/lib_" + String(i).padStart(2, "0") + ".jpg"; }
     var html = "";
     for (var r = 0; r < 2; r++) items.forEach(function (li) {
       html += '<figure' + (r ? ' aria-hidden="true"' : "") + '><div class="ph"><img src="' + pic(li.dataset.i) + '" alt="' + (r ? "" : $("em", li).textContent + " 블렌드 원료") + '" loading="lazy" draggable="false"></div><figcaption><b>' + $("span", li).textContent + "</b><span>" + $("em", li).textContent + "</span></figcaption></figure>";

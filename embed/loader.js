@@ -1,0 +1,30 @@
+/* tea Apotheca — 아임웹 삽입 로더
+   코드 위젯:  <div id="ta-mount" data-page="main"></div><script src=".../embed/loader.js"></script>
+   스타일 → 본문 조각 → 라이브러리 → 스크립트 순서로 불러옵니다. */
+(function () {
+  "use strict";
+  var me = document.currentScript;
+  var base = me.src.replace(/embed\/loader\.js.*$/, "");
+  var mount = document.getElementById("ta-mount");
+  if (!mount || mount.dataset.done) return;
+  mount.dataset.done = "1";
+  var page = mount.dataset.page || "main";
+  var v = "?v=" + (mount.dataset.v || new Date().toISOString().slice(0, 13));
+  window.TA_BASE = base; window.TA_EMBED = true;
+
+  function css(href) { return new Promise(function (r) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; l.onload = r; l.onerror = r; document.head.appendChild(l); }); }
+  function js(src, mod) { return new Promise(function (r) { var s = document.createElement("script"); if (mod) s.type = "module"; s.src = src; s.onload = r; s.onerror = r; document.body.appendChild(s); }); }
+
+  css("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap");
+  mount.style.minHeight = "100vh"; mount.style.background = "#131a2b";
+  Promise.all([css(base + "embed/ta.css" + v), fetch(base + "embed/" + page + ".html" + v).then(function (r) { return r.text(); })])
+    .then(function (res) {
+      mount.innerHTML = res[1]; mount.style.minHeight = ""; mount.style.background = "";
+      return (window.gsap ? Promise.resolve() : js("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"));
+    })
+    .then(function () { return window.ScrollTrigger ? null : js("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"); })
+    .then(function () { return (mount.dataset.lenis === "0" || window.Lenis) ? null : js("https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"); })
+    .then(function () { if (mount.dataset.lenis === "0") window.Lenis = null; return js(base + "js/main.js" + v); })
+    .then(function () { if (document.querySelector(".lib__gl")) js(base + "js/leaves.js" + v, true); })
+    .catch(function (e) { console.error("[tea Apotheca] 삽입 실패", e); });
+})();
