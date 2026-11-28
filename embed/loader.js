@@ -33,11 +33,11 @@
       if (res[1] != null) mount.innerHTML = res[1];
       var ft = mount.querySelector(".ta-foot"), nf = document.getElementById("doz_footer_wrap");   // 기능 페이지: 푸터를 본문 맨 아래로
       if (ft && nf && nf.parentNode) nf.parentNode.insertBefore(ft, nf);
-      if (page === "chrome") {                           // 기능 페이지: 위젯이 어디에 놓였든 타이틀을 본문 맨 위로
+      if (page.indexOf("chrome") === 0) {                           // 기능 페이지: 위젯이 어디에 놓였든 타이틀을 본문 맨 위로
         document.body.classList.add("ta-chrome");
         var slot = mount.parentNode, top = document.querySelector(".section_wrap");
         if (top && top.parentNode) top.parentNode.insertBefore(mount, top);
-        if (slot && slot !== mount.parentNode) { var w = slot.closest(".doz_row") || slot; w.style.display = "none"; }   // 비게 된 원래 자리 숨김
+        if (slot && slot !== mount.parentNode && slot !== document.body && slot.tagName !== "MAIN") { var w = slot.closest(".doz_row") || slot; w.style.display = "none"; }   // 비게 된 원래 자리 숨김
       }
       mount.classList.add("ta-ready");
       return (window.gsap ? Promise.resolve() : js("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"));

@@ -81,11 +81,13 @@
 
   /* ---------- 헤더 ---------- */
   var hd = $(".hd"), lastY = 0;
+  var solid = !!hd && hd.hasAttribute("data-solid");       // 타이틀 사진이 없는 페이지: 처음부터 밝은 헤더
   function onScroll() {
     var y = window.scrollY;
     body.classList.toggle("scrolled", y > window.innerHeight * 0.6);
     if (!hd) { lastY = y; return; }
-    hd.classList.toggle("bl", y > 60);
+    hd.classList.toggle("bl", solid || y > 60);
+    if (solid) { var pr = document.getElementById("ta-promo"); hd.style.top = Math.max(0, (pr ? pr.offsetHeight : 0) - y) + "px"; }
     var seq = $(".seq"), inSeq = false;
     if (seq) { var r = seq.getBoundingClientRect(); inSeq = r.top < 10 && r.bottom > window.innerHeight * 0.6; }
     hd.classList.toggle("hide", (y > 500 && y > lastY + 2 && !body.classList.contains("nav-on")) || inSeq);

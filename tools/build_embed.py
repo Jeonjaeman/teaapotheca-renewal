@@ -87,6 +87,8 @@ body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
 .ta-root .subvis.subvis--s{height:min(54svh,540px);min-height:360px}
 .ta-root .subvis.subvis--s .subvis__en{font-size:clamp(44px,6.6vw,108px)}
 .ta-root .ta-hero2{display:none!important}
+.ta-root .ta-sp{height:70px}
+@media(max-width:900px){.ta-root .ta-sp{height:62px}}
 body.ta-chrome{background:#efe9df}
 body.ta-chrome main{padding-bottom:clamp(60px,8vw,120px)}
 """
@@ -154,6 +156,27 @@ for key, (cur, eyebrow, en, ko, img) in CHROME.items():
     io.open(f"embed/widget/chrome-{key}.txt", "w", encoding="utf-8", newline="\n").write(widget(frag, "chrome"))
     sizes.append(f"chrome-{key} {len(frag)}")
 
+# ---------------------------------------------------------------- 공통 코드로 붙이는 틀 (embed/site.js 가 불러옴)
+# 위젯을 놓을 수 없는 시스템 페이지(상품 상세·장바구니·로그인)와 SHOP 하위 분류. 본문은 아임웹 그대로.
+SITE_CHROME = {
+    "chrome-plain": None,                                         # 타이틀 없이 헤더·푸터만
+    "chrome-iced": ("SHOP · ICED TEA BAG", "<em>Iced</em> tea bag", "아이스 티백", "assets/img/sub/hero_shop.webp"),
+    "chrome-box": ("SHOP · TEA BAG BOX", "<em>tea bag</em> box", "티백 박스", "assets/img/sub/hero_shop.webp"),
+    "chrome-gift": ("SHOP · GIFT SET", "<em>Gift</em> Set", "선물 세트", "assets/img/sub/gift.webp"),
+}
+for key, v in SITE_CHROME.items():
+    hd = CHROME_HEAD.replace(' class="cur" aria-current="page"', "").replace(">SHOP</a>", ' class="cur">SHOP</a>', 1)
+    if v is None:
+        hd = hd.replace('<header class="hd">', '<header class="hd bl" data-solid>', 1)
+        hero = '<div class="ta-sp"></div>\n'
+    else:
+        eyebrow, en, ko, img = v
+        hero = (f'<section class="subvis subvis--s">\n<div class="subvis__img"><img src="{img}" alt=""></div>\n<div class="subvis__shade"></div>\n'
+                f'<div class="subvis__txt">\n<p class="eyebrow rv"><span>{eyebrow}</span></p>\n<h1 class="subvis__en rv"><span>{en}</span></h1>\n<p class="subvis__ko rv"><span>{ko}</span></p>\n</div>\n</section>\n')
+    frag = localize(f'<div class="ta-root" id="top">\n{hd}{CHROME_MNAV}{hero}</div>\n<div class="ta-root ta-foot">\n{CHROME_FOOT}</div>\n')
+    io.open(f"embed/{key}.html", "w", encoding="utf-8", newline="\n").write(frag)
+    sizes.append(f"{key} {len(frag)}")
+
 # ---------------------------------------------------------------- 로컬 점검용 흉내 페이지
 V = "https://vendor-cdn.imweb.me/css/"
 test = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
@@ -164,8 +187,8 @@ test = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
 <header id="doz_header_wrap" style="height:70px;background:#fff;display:flex;gap:20px;align-items:center;justify-content:center;font:14px sans-serif">아임웹 기본 헤더 (숨겨져야 함) <a href="javascript:;" onclick="window.__loginOpened=1;/*openLogin*/">Login</a> <a href="/shop_cart">장바구니<sup class="badge _shop_cart_badge_cnt_wrap">3</sup></a></header>
 <main><div class="section_wrap"><div class="inside"><div class="widget">
 <div id="ta-mount" data-page="main"></div>
-<script>var q=new URLSearchParams(location.search).get("page");if(q)document.getElementById("ta-mount").dataset.page=q;</script>
-<script src="loader.js"></script>
+<script>var Q=new URLSearchParams(location.search),q=Q.get("page"),M=document.getElementById("ta-mount");if(Q.get("site")){{M.parentNode.innerHTML='<div style="max-width:1100px;margin:0 auto;padding:60px 20px;font:15px sans-serif;background:#fff;min-height:900px">아임웹 본문 자리 (상품 상세·장바구니 흉내)</div>';window.TA_SITE_PAGE=Q.get("site")}}else if(q)M.dataset.page=q;</script>
+<script>if(window.TA_SITE_PAGE)document.write('<script src="site.js"><\\/script>');else document.write('<script src="loader.js"><\\/script>');</script>
 </div></div></div></main>
 <footer id="doz_footer_wrap" style="padding:60px;background:#f3efe6;font:13px sans-serif;text-align:center">아임웹 기본 푸터 자리 (흉내)</footer>
 </body></html>
