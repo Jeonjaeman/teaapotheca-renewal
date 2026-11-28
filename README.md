@@ -76,3 +76,21 @@
 | 히어로·필름 영상 | 고객 유튜브 영상 임베드 |
 
 sunra 생성물은 분위기용 연출 컷이며, 제품 사진은 모두 기존 실물 사진입니다.
+
+## 5. 아임웹 적용 (2026-11-29)
+
+운영 중인 아임웹 사이트에는 메뉴에 보이지 않는 숨김 페이지로 먼저 올렸습니다. 기존 메인과 메뉴는 그대로입니다.
+
+| 페이지 | 주소 |
+|---|---|
+| 메인 | https://teaapotheca.com/renewal |
+| ABOUT | https://teaapotheca.com/renewal-about |
+| SHOP | https://teaapotheca.com/renewal-shop |
+| TEA CLASS | https://teaapotheca.com/renewal-class |
+| B2B | https://teaapotheca.com/renewal-b2b |
+| COMMUNITY | https://teaapotheca.com/renewal-community |
+
+- 각 페이지에는 코드 위젯 하나만 있고, 내용은 `embed/loader.js`가 주소를 보고 `embed/<페이지>.html`·`embed/ta.css`·`js/main.js`를 불러옵니다.
+- 고칠 때: 원본(`index.html`, `tools/build_sub.py`, `css/style.css`, `js/main.js`)을 고치고 `python tools/build_sub.py && python tools/build_embed.py` 후 푸시하면 반영됩니다. 아임웹은 다시 만지지 않습니다.
+- 아임웹 기본 헤더·푸터는 이 페이지들에서만 숨기고 시안 헤더·푸터를 씁니다. 로그인 창과 장바구니 수량은 아임웹 기능에 연결돼 있습니다.
+- 최종 교체 때는 `tools/build_embed.py`의 `ROUTE` 표(페이지 주소)를 실제 메뉴 주소로 바꿉니다.
