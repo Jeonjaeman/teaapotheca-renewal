@@ -177,6 +177,7 @@ test = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
 <title>아임웹 삽입 점검</title>
 <link rel="stylesheet" href="{V}site/bootstrap.css"><link rel="stylesheet" href="{V}im_component.css"><link rel="stylesheet" href="{V}site/site.css"><link rel="stylesheet" href="{V}site/site2.css"><link rel="stylesheet" href="{V}tailwind.css">
 </head><body>
+<script>if(/[?&]logged=1/.test(location.search))document.body.className+=" loggedin";</script>
 <div id="ta-promo" style="height:39px;background:#1f2533;color:#e8c98e;font:12px sans-serif;display:flex;align-items:center;justify-content:center">기존 혜택 띠 자리 (흉내)</div>
 <header id="doz_header_wrap" style="height:70px;background:#fff;display:flex;gap:20px;align-items:center;justify-content:center;font:14px sans-serif">아임웹 기본 헤더 (숨겨져야 함) <a href="javascript:;" onclick="window.__loginOpened=1;/*openLogin*/">Login</a> <a href="/shop_cart">장바구니<sup class="badge _shop_cart_badge_cnt_wrap">3</sup></a></header>
 <main><div class="section_wrap"><div class="inside"><div class="widget">

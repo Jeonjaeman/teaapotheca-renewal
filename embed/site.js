@@ -13,8 +13,8 @@
   if (!LIVE && !window.TA_SITE_PAGE) return;
   var base = me.src.replace(/embed\/site\.js.*$/, "");
   var p = location.pathname.replace(/\/+$/, "");
-  var ON = /^\/(shop_view|shop_cart|login|26|teabagbox|md)$/;          // 켜진 페이지
-  var TRY = /^\/(site_join[a-z_]*|shop_mypage)$/;                        // 미리보기(localStorage.ta_site="1")에서만 켜지는 페이지
+  var ON = /^\/(shop_view|shop_cart|login|26|teabagbox|md|site_join[a-z_]*|shop_mypage)$/;   // 켜진 페이지 (결제 단계는 넣지 않음)
+  var TRY = /^\/(__none__)$/;                                             // 미리보기(localStorage.ta_site="1")에서만 켜지는 페이지: 새로 넣을 때 여기서 먼저 확인
   var page = window.TA_SITE_PAGE || (ON.test(p) || (flag === "1" && TRY.test(p)) ? "chrome-plain" : "");
   if (!page) return;
   var hide = document.createElement("style");                      // 기존 헤더·푸터가 잠깐 보였다 사라지지 않게 바로 숨김

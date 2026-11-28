@@ -58,12 +58,22 @@
     if (promo && window.ResizeObserver) new ResizeObserver(setPromo).observe(promo);
     var logged = body.classList.contains("loggedin");
     $$('[data-ta="login"]').forEach(function (a) {
-      if (logged) { a.textContent = "LOGOUT"; a.href = "/logout.cm?back_url=" + encodeURIComponent(btoa(location.pathname)); return; }
+      if (logged) {                                      // 로그인한 회원: LOGIN 자리에 MY PAGE, LOGOUT 은 모바일 메뉴와 푸터에 (PC 메뉴는 자리가 좁아 로고와 겹침)
+        var out = a.cloneNode(true), inNav = !!a.closest(".hd__nav");
+        a.textContent = "MY PAGE"; a.href = "/shop_mypage";
+        if (inNav) return;
+        out.removeAttribute("data-ta"); out.textContent = "LOGOUT"; out.href = "/logout.cm?back_url=" + encodeURIComponent(btoa(location.pathname));
+        a.parentNode.insertBefore(out, a.nextSibling);
+        return;
+      }
       a.addEventListener("click", function (e) {
         var n = $$("#doz_header_wrap a").filter(function (x) { return /openLogin/.test(x.getAttribute("onclick") || ""); })[0];
         if (!n) return;
         e.preventDefault(); closeNav(); n.click();
       });
+    });
+    if (logged) [].slice.call(document.querySelectorAll(".ta-root .ft .pol")).forEach(function (pol) {      // 푸터 약관 줄에 로그아웃
+      var o = document.createElement("a"); o.textContent = "로그아웃"; o.href = "/logout.cm?back_url=" + encodeURIComponent(btoa(location.pathname)); pol.appendChild(o);
     });
     var badge = document.querySelector("._shop_cart_badge_cnt_wrap");
     function cart() { var n = badge ? parseInt(badge.textContent, 10) || 0 : 0; $$('[data-ta="cart"] i').forEach(function (i) { i.textContent = n ? " (" + n + ")" : ""; }); }
