@@ -1,4 +1,4 @@
-"""서브페이지(about.html · shop.html · class.html) 생성.
+"""서브페이지(about · shop · class · b2b · community) 생성.
 공통 머리·꼬리를 한곳에 두고 본문만 페이지별로 씁니다.
 실행: 프로젝트 폴더에서  python tools/build_sub.py
 """
@@ -63,8 +63,8 @@ def chrome(cur):
         <li><a href="index.html#library">BLEND LIBRARY</a></li>
       </ul>
       <ul class="rig">
-        <li><a href="index.html#b2b">B2B</a></li>
-        <li><a href="{SITE}/community">COMMUNITY</a></li>
+        <li><a href="b2b.html"{c("b2b")}>B2B</a></li>
+        <li><a href="community.html"{c("community")}>COMMUNITY</a></li>
         <li><a href="{SITE}/login">LOGIN</a></li>
         <li><a href="{SITE}/shop_cart">CART</a></li>
         <li class="tel"><a href="tel:043-715-1541">043-715-1541</a></li>
@@ -81,8 +81,8 @@ def chrome(cur):
     <li><a href="shop.html">SHOP</a></li>
     <li><a href="class.html">TEA CLASS</a></li>
     <li><a href="index.html#library">BLEND LIBRARY</a></li>
-    <li><a href="index.html#b2b">B2B</a></li>
-    <li><a href="{SITE}/community">COMMUNITY</a></li>
+    <li><a href="b2b.html">B2B</a></li>
+    <li><a href="community.html">COMMUNITY</a></li>
   </ul>
   <p>고객센터 043-715-1541 · 평일 10:00–16:00</p>
 </div>
@@ -118,7 +118,7 @@ FOOT = f'''
   <div class="ft__in">
     <div class="ft__info">
       <ul class="ft__nav">
-        <li><a href="index.html">HOME</a></li><li><a href="about.html">ABOUT</a></li><li><a href="shop.html">SHOP</a></li><li><a href="class.html">TEA CLASS</a></li><li><a href="{SITE}/community">COMMUNITY</a></li><li><a href="index.html#b2b">B2B</a></li>
+        <li><a href="index.html">HOME</a></li><li><a href="about.html">ABOUT</a></li><li><a href="shop.html">SHOP</a></li><li><a href="class.html">TEA CLASS</a></li><li><a href="community.html">COMMUNITY</a></li><li><a href="b2b.html">B2B</a></li>
       </ul>
       <p>고객센터 043-715-1541 (평일 10:00–16:00) · <a href="mailto:teaapotheca@naver.com">teaapotheca@naver.com</a></p>
       <p>비즈니스·제휴 <a href="mailto:soyounlee03@gmail.com">soyounlee03@gmail.com</a></p>
@@ -297,7 +297,7 @@ SHOP = subvis("assets/img/sub/hero_shop.webp", "파란 바탕 위에 놓인 티�
       <li><small>GIFT</small>기업 선물 · 대량 주문</li>
     </ul>
     <div class="btns mo">
-      <a class="pill pill--navy" href="{SITE}/b2b">납품 문의하기</a>
+      <a class="pill pill--navy" href="b2b.html">납품 안내 보기</a>
       <a class="pill pill--line dark" href="mailto:soyounlee03@gmail.com">이메일 문의</a>
     </div>
   </div>
@@ -380,9 +380,129 @@ CLASS = subvis("assets/img/class.webp", "꽃과 찻잎을 직접 섞어 보는 �
     ("about.html", "assets/img/story.webp", "ABOUT", "The Blender", "블렌더 이소연의 이야기"),
 ])
 
+# ------------------------------------------------------------------ B2B
+LIB = [("Sweet Red Bean", "단팥"), ("Golden Mogwa #24", "골든 모과 #24"), ("Spirit of Amazon", "스피릿 오브 아마존"), ("Fruit Delight", "프룻 딜라잇"), ("Sujeonggwa Black Tea", "수정과 블랙티"), ("Signature Earl Grey", "시그니처 얼그레이"), ("Honey Chamomile", "허니 캐모마일"), ("Grain Coffee", "곡물커피"), ("Vital Mint", "바이탈 민트"), ("Purple Breeze", "퍼플 브리즈"), ("Citric Rose Garden", "시트릭 로즈가든"), ("All about Lotus", "올 어바웃 로터스"), ("Jujube Cinnamon", "쥬쥬브 시나몬")]
+libgrid = "".join(f'<li class="mo"><div class="ph"><img src="assets/img/lib_{i:02d}.jpg" alt="{ko} 블렌드 원료" loading="lazy"></div><b>{en}</b><span>{ko}</span></li>' for i, (en, ko) in enumerate(LIB, 1))
+SVC = [("SUPPLY", "티백 · 리프티(벌크) 공급", "assets/img/library.webp"), ("MENU", "아이스티 등 음료 메뉴 개발", "assets/img/b2b.webp"), ("CUSTOM", "브랜드 맞춤 블렌딩", "assets/img/before.webp"), ("GIFT", "기업 선물 · 대량 주문", "assets/img/sub/gift.webp")]
+svc_img = "".join(f'<img src="{im}" alt="" loading="lazy"{" class=\"on\"" if i == 0 else ""}>' for i, (_, _, im) in enumerate(SVC))
+svc_li = "".join(f'<li class="mo{" on" if i == 0 else ""}" data-i="{i}" tabindex="0"><small>{i + 1:02d}</small><div><b>{a}</b><strong>{b}</strong></div></li>' for i, (a, b, _) in enumerate(SVC))
+
+B2B = subvis("assets/img/b2b.webp", "카페 바에 놓인 네 가지 아이스티", "B2B · FOR CAFÉ &amp; BUSINESS", "For Café <em>&amp;</em> Business", "카페와 기업을 위한 블렌딩 티 납품", "B2B") + f"""
+<section class="trust" aria-label="티아포테카 소개 요약">
+  <ul>
+    <li class="mo"><small>MASTER</small><strong>대한명인 차블렌딩명인</strong></li>
+    <li class="mo"><small>SINCE 2004</small><strong>2004년부터 차 한 길</strong></li>
+    <li class="mo"><small>B2B</small><strong>기업·카페 메뉴 개발과 공급</strong></li>
+  </ul>
+</section>
+
+<section class="story" id="intro">
+  <p class="ver" aria-hidden="true">B2B · TEA APOTHECA</p>
+  <div class="story__head">
+    <p class="eyebrow mo">FOR CAFÉ &amp; BUSINESS</p>
+    <h2 class="tit-ko lines mo">
+      <span class="ln"><span>카페와 기업을 위한</span></span>
+      <span class="ln"><span>블렌딩 티 납품</span></span>
+    </h2>
+  </div>
+  <div class="story__emblem mo"><img src="assets/img/logo.png" alt="" width="120" height="120"><i class="rule"></i></div>
+  <div class="story__body">
+    <p class="lead mo">여러 기업과 카페 브랜드의 제품과 티 메뉴를 개발하고 공급해 온 블렌딩으로, <br class="pc">매장의 메뉴와 브랜드에 맞는 차를 만들어 드립니다.</p>
+    <p class="mo">사업자 전용 도매가는 문의 시 안내해 드립니다.</p>
+  </div>
+</section>
+
+<section class="svc" id="service">
+  <div class="svc__img mo"><div class="clip">{svc_img}</div></div>
+  <div class="svc__txt">
+    <p class="eyebrow mo">WHAT WE DO</p>
+    <h2 class="tit-en mo"><em>Blending</em> for Business</h2>
+    <ol class="svc__list">{svc_li}</ol>
+  </div>
+</section>
+
+<section class="bgrid" id="library">
+  <div class="sec-head">
+    <p class="eyebrow gold mo">BLEND LIBRARY</p>
+    <h2 class="tit-en light mo"><em>Blend</em> Library</h2>
+    <h3 class="tit-ko sm light mo">티아포테카 블렌드 라이브러리</h3>
+  </div>
+  <ul class="bgrid__list">{libgrid}</ul>
+  <p class="lib__note mo">카페·기업 납품용 블렌드입니다. 원료와 배합은 메뉴에 맞게 조정해 드립니다.</p>
+</section>
+
+<section class="ask" id="ask">
+  <div class="ask__in">
+    <p class="eyebrow mo">B2B · 비즈니스 문의</p>
+    <h2 class="tit-en mo"><em>Let’s</em> Blend Together</h2>
+    <p class="mo">사업자 전용 도매가는 문의 시 안내해 드립니다.</p>
+    <div class="btns mo">
+      <a class="pill pill--navy" href="{SITE}/b2b">납품 문의하기</a>
+      <a class="pill pill--line dark" href="mailto:soyounlee03@gmail.com">이메일 문의</a>
+      <a class="pill pill--line dark" href="{KAKAO}" target="_blank" rel="noopener">카톡으로 문의</a>
+    </div>
+    <ul class="ask__cat mo">
+      <li><a href="{SITE}/30"><em>tea bag</em><span>로그인 후 확인</span></a></li>
+      <li><a href="{SITE}/31"><em>blended tea</em><span>로그인 후 확인</span></a></li>
+    </ul>
+    <p class="fine mo">비즈니스·제휴 soyounlee03@gmail.com · 043-715-1541</p>
+  </div>
+</section>
+""" + nxt([
+    ("shop.html", "assets/img/after.webp", "SHOP", "Signature Blends", "티아포테카 제품 보러 가기"),
+    ("about.html", "assets/img/story.webp", "ABOUT", "The Blender", "블렌더 이소연의 이야기"),
+])
+
+# ------------------------------------------------------------------ COMMUNITY
+IG = [("reel/DgR7v04OwwJ", 1), ("reel/DgGuQ3AOXgj", 2), ("p/Df_rHgbOVg1", 3), ("reel/DfdWvJtuW3Y", 4), ("reel/DfW5mXpOFNZ", 5), ("reel/DeeL24UOdGl", 6), ("reel/DeDXWJcO6KZ", 7), ("reel/Dd5b3-wOQq3", 8)]
+ig = "".join(f'<li class="mo"><a href="https://www.instagram.com/{u}/" target="_blank" rel="noopener"><img src="assets/insta/ig_{i}.jpg" alt="티아포테카 인스타그램 게시물" loading="lazy"></a></li>' for u, i in IG)
+
+COMMUNITY = subvis("assets/img/library.webp", "유리병에 담긴 원료가 가득한 블렌딩 선반", "COMMUNITY · TEA APOTHECA", "<em>Community</em>", "Notice · Q&amp;A · 비즈니스 문의", "COMMUNITY") + f"""
+<section class="brd" id="boards">
+  <p class="ver" aria-hidden="true">COMMUNITY · TEA APOTHECA</p>
+  <div class="sec-head">
+    <p class="eyebrow mo">COMMUNITY</p>
+    <h2 class="tit-en mo"><em>Notice</em> &amp; Q&amp;A</h2>
+  </div>
+  <ul class="brd__list">
+    <li class="mo"><a href="{SITE}/notice"><small>01</small><strong>Notice</strong><p>게시물이 없습니다.</p><span class="go">Notice 보기</span></a></li>
+    <li class="mo"><a href="{SITE}/community-QnA"><small>02</small><strong>Q&amp;A</strong><p>로그인이 필요합니다.</p><span class="go">로그인하고 문의하기</span></a></li>
+    <li class="mo"><a href="b2b.html"><small>03</small><strong>비즈니스 문의</strong><p>카페와 기업을 위한 블렌딩 티 납품</p><span class="go">B2B 안내 보기</span></a></li>
+  </ul>
+</section>
+
+<section class="contact" id="contact" style="background:var(--paper)">
+  <div class="sec-head">
+    <p class="eyebrow mo">CUSTOMER CENTER</p>
+    <h2 class="tit-en mo"><em>Customer</em> Center</h2>
+    <h3 class="tit-ko sm mo">고객센터</h3>
+  </div>
+  <ul>
+    <li class="mo"><small>TEL</small><strong><a href="tel:043-715-1541">043-715-1541</a></strong><em>평일 10:00–16:00</em></li>
+    <li class="mo"><small>E-MAIL</small><strong><a href="mailto:teaapotheca@naver.com">teaapotheca@naver.com</a></strong><em>비즈니스·제휴 soyounlee03@gmail.com</em></li>
+    <li class="mo"><small>KAKAO</small><strong>카카오톡 문의</strong><em><a class="more" href="{KAKAO}" target="_blank" rel="noopener"><span>채널로 문의하기</span><i></i></a></em></li>
+  </ul>
+</section>
+
+<section class="ig">
+  <div class="sec-head">
+    <p class="eyebrow mo">INSTAGRAM</p>
+    <h2 class="tit-en mo"><em>Daily</em> Life</h2>
+    <h3 class="tit-ko sm mo">티아포테카의 일상</h3>
+    <p class="ig__ids mo"><a href="https://www.instagram.com/teaapotheca" target="_blank" rel="noopener">@teaapotheca</a><a href="https://www.instagram.com/masterteana" target="_blank" rel="noopener">블렌더 @masterteana</a></p>
+  </div>
+  <ul class="ig__grid">{ig}</ul>
+</section>
+""" + nxt([
+    ("class.html", "assets/img/class.webp", "TEA CLASS", "Blend Your Own", "나만의 차를 블렌딩하는 원데이 클래스"),
+    ("shop.html", "assets/img/after.webp", "SHOP", "Signature Blends", "티아포테카 제품 보러 가기"),
+])
+
 PAGES = {
     "about.html": ("about", "블렌더 이소연 | 대한명인 차블렌딩명인 · 티아포테카 tea Apotheca", "2004년부터 차 한 길을 걸어온 대한명인 차블렌딩명인 이소연과 티아포테카의 이야기.", "assets/img/sub/hero_about.webp", ABOUT),
     "shop.html": ("shop", "SHOP | 단팥차·골든 모과·리얼 허브 아이스티 - 티아포테카", "특허 로스팅 단팥차, 골든 모과 #24, 리얼 허브 아이스티백 등 티아포테카 제품.", "assets/img/sub/hero_shop.webp", SHOP),
+    "b2b.html": ("b2b", "B2B | 카페와 기업을 위한 블렌딩 티 납품 · 티아포테카 tea Apotheca", "티백·리프티 공급, 음료 메뉴 개발, 브랜드 맞춤 블렌딩, 기업 선물까지 티아포테카의 납품 안내.", "assets/img/b2b.webp", B2B),
+    "community.html": ("community", "COMMUNITY | Notice · Q&amp;A · 티아포테카 tea Apotheca", "티아포테카 공지와 문의, 고객센터 안내.", "assets/img/library.webp", COMMUNITY),
     "class.html": ("class", "TEA CLASS | 티 블렌딩 원데이 클래스 · 티아포테카 tea Apotheca", "나만의 차를 블렌딩하는 티 블렌딩 원데이 클래스와 티 블렌딩 실무 전문가 양성과정 3급.", "assets/img/class.webp", CLASS),
 }
 for name, (cur, title, desc, hero, body) in PAGES.items():

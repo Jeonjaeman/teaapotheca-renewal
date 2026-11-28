@@ -290,6 +290,13 @@
     }
   })();
 
+  /* ---------- B2B: 항목에 올리면 사진 전환 ---------- */
+  (function () {
+    var rows = $$(".svc__list li"), imgs = $$(".svc__img img"); if (!rows.length) return;
+    function pick(i) { rows.forEach(function (r, k) { r.classList.toggle("on", k === i); }); imgs.forEach(function (m, k) { m.classList.toggle("on", k === i); }); }
+    rows.forEach(function (r, i) { ["pointerenter", "focus", "click"].forEach(function (ev) { r.addEventListener(ev, function () { pick(i); }); }); });
+  })();
+
   /* ---------- SHOP: 카테고리 필터 ---------- */
   (function () {
     var tabs = $$(".shop__tabs button"), list = $(".shop__list"); if (!tabs.length || !list) return;

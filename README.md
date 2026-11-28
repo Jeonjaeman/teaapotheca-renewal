@@ -3,8 +3,8 @@
 현 사이트(https://teaapotheca.com, 아임웹)의 **내용은 그대로 두고** 디자인과 구성만 새로 짠 메인 페이지 시안입니다.
 레퍼런스는 코르디아 서울드래곤시티(https://cordia.co.kr)입니다.
 
-- 정적 사이트: `index.html` · `about.html` · `shop.html` · `class.html` · `css/style.css` · `js/main.js` · `js/leaves.js`
-- 서브페이지 세 장은 `python tools/build_sub.py`로 만듭니다(공통 머리·꼬리를 한곳에서 관리). 고칠 때는 이 스크립트를 고친 뒤 다시 실행합니다.
+- 정적 사이트: `index.html` · `about.html` · `shop.html` · `class.html` · `b2b.html` · `community.html` · `css/style.css` · `js/main.js` · `js/leaves.js`
+- 서브페이지 다섯 장은 `python tools/build_sub.py`로 만듭니다(공통 머리·꼬리를 한곳에서 관리). 고칠 때는 이 스크립트를 고친 뒤 다시 실행합니다.
 - 로컬 실행: `python -m http.server 4173` 후 http://localhost:4173
 
 ## 1. 현 사이트 분석 (2026-11-28 수집)
@@ -58,6 +58,10 @@
 | `about.html` | ABOUT 인사말 전문, 대한명인 정보, Teaology | 고정 인물 사진 + 연도 숫자(2004·2018), 패럴랙스 전폭 이미지, 흐르는 블렌드 이름 띠 |
 | `shop.html` | 대표 4종·가격, 분류(tea bag box / Iced tea bag / Gift Set), 블렌드 8종 설명, 납품 안내 | 분류 필터, 3D 틸트, 화면 고정 가로 스크롤(모바일은 스와이프) |
 | `class.html` | 원데이 클래스 일정·장소·정원·수강료, 실무 전문가 양성과정 3급 안내·신청서 항목, 연락처 | 요일 표, 고정 제목 + 흐르는 항목, 시간 카드 틸트 |
+| `b2b.html` | 납품 안내 문구, 4개 항목, 블렌드 라이브러리 13종 | 항목에 올리면 사진 전환, 원형 원료 사진 |
+| `community.html` | Notice · Q&A · 비즈니스 문의 안내, 고객센터, 인스타그램 | 채워지는 카드 hover |
+
+현 사이트의 B2B 도매 페이지와 Q&A는 로그인해야 열리고 Notice에는 게시물이 없어, 두 페이지는 공개된 문구만으로 구성했습니다.
 
 상세·결제, 클래스 예약 달력, 과정 신청서 작성, 로그인·게시판은 현 사이트(teaapotheca.com) 주소로 연결됩니다.
 
