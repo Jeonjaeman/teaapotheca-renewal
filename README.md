@@ -97,3 +97,12 @@ sunra 생성물은 분위기용 연출 컷이며, 제품 사진은 모두 기존
 - 아임웹 기본 헤더·푸터는 코드 위젯이 있는 페이지에서만 숨깁니다. 상품 상세·장바구니·로그인·SHOP 하위 분류 페이지는 기존 모양 그대로입니다.
 - 원복: 디자인 모드 메뉴 목록에서 HOME→임의 이름, OLD HOME→`HOME`/`index`(숨김 해제)로 되돌리고 게시합니다. ABOUT·SHOP도 같은 방식입니다.
 - 페이지 주소 표는 `tools/build_embed.py`의 `ROUTE`입니다.
+
+### 공통 틀 — 위젯을 놓을 수 없는 페이지 (2026-11-29 추가)
+상품 상세(`/shop_view`, `/26/?idx=…`), 장바구니(`/shop_cart`), 로그인(`/login`), SHOP 하위 분류(`/26`, `/teabagbox`, `/md`)는 `embed/site.js`가 리뉴얼 헤더·푸터를 붙입니다. 본문(상품 정보·옵션·구매 버튼)은 아임웹 그대로입니다.
+- 넣은 곳: 아임웹 관리자 > 설정 > SEO > 고급 설정 > **Header Code** 맨 끝 두 줄(주석 + `<script async src=".../embed/site.js">`). 디자인 모드 게시와 무관하게 저장 즉시 반영됩니다.
+- 대상 주소는 `embed/site.js`의 정규식 한 줄로 정합니다. 결제 단계(`/shop_payment…`), 회원가입, 마이페이지는 일부러 넣지 않았습니다.
+- 끄기: `embed/site.js`의 `LIVE`를 `false`로 바꿔 올리면 됩니다(10분 안쪽 반영). 완전히 빼려면 Header Code의 두 줄을 지웁니다.
+- 내 브라우저에서만 켜고 끄기: 콘솔에서 `localStorage.ta_site="1"` / `"0"`, 지우면 기본값.
+- 틀을 7초 안에 못 불러오면 기존 헤더·푸터가 다시 나옵니다.
+- 수정 전 Header/Footer Code 원본은 `_research/imweb_seo_code_backup_20261129.json`(커밋하지 않음)에 있습니다.
