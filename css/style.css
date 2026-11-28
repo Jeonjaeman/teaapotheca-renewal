@@ -246,6 +246,7 @@ body.open .vis__media{transform:scale(1)}
 .roast__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,16,.86) 0%,rgba(8,10,16,.5) 38%,rgba(8,10,16,0) 66%)}
 .roast__txt{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);display:grid;gap:14px;justify-items:start}
 .roast__txt .tit-en{font-size:clamp(64px,10vw,160px);line-height:.9}
+.roast__txt .tit-en em{display:inline-block}
 .roast__txt .ko{font-size:13px;letter-spacing:.14em;color:var(--gold)}
 .roast__txt .desc{font-family:var(--ser);font-size:clamp(17px,1.7vw,24px);line-height:1.7}
 .roast__btn{display:flex;align-items:center;gap:26px;margin-top:14px;flex-wrap:wrap}

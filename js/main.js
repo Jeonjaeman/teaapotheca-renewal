@@ -176,7 +176,7 @@
     if ($(".subvis")) gsap.to(".subvis__txt", { yPercent: -24, opacity: 0, ease: "none", scrollTrigger: { trigger: ".subvis", start: "top top", end: "bottom 25%", scrub: true } });
     if ($(".vis")) gsap.to(".vis__txt", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom 30%", scrub: true } });
     if ($(".vis")) gsap.to(".vis__media", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom top", scrub: true } });
-    if ($(".roast")) gsap.from(".roast__txt .tit-en", { xPercent: -12, ease: "none", scrollTrigger: { trigger: ".roast", start: "top bottom", end: "center center", scrub: true } });
+    if ($(".roast")) gsap.from(".roast__txt .tit-en em", { xPercent: -12, ease: "none", scrollTrigger: { trigger: ".roast", start: "top bottom", end: "center center", scrub: true } });
   }
 
   /* ---------- 스크롤 프레임 시퀀스 ---------- */
