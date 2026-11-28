@@ -16,8 +16,8 @@ body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
 .ta-root .ta-hero2{display:none!important}
 .ta-root .ta-sp{height:70px}
 body.shop_view .ta-root .ta-sp,body.shop_cart .ta-root .ta-sp{height:0}
-body.login .ta-root .ta-sp{height:130px}
-@media(max-width:900px){.ta-root .ta-sp{height:62px}body.login .ta-root .ta-sp{height:96px}}
+body.login .ta-root .ta-sp,body[class*="site_join"] .ta-root .ta-sp{height:130px}
+@media(max-width:900px){.ta-root .ta-sp{height:62px}body.login .ta-root .ta-sp,body[class*="site_join"] .ta-root .ta-sp{height:96px}}
 body.ta-chrome{background:#efe9df}
 body.ta-chrome main{padding-bottom:clamp(60px,8vw,120px)}
 .ta-root{

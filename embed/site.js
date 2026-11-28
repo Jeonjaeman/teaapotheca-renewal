@@ -9,11 +9,13 @@
   var me = document.currentScript;
   if (!me || window.TA_SITE) return;
   window.TA_SITE = 1;
-  try { var f = localStorage.getItem("ta_site"); if (f === "1") LIVE = true; if (f === "0") LIVE = false; } catch (e) {}
+  var flag = ""; try { flag = localStorage.getItem("ta_site") || ""; if (flag === "1") LIVE = true; if (flag === "0") LIVE = false; } catch (e) {}
   if (!LIVE && !window.TA_SITE_PAGE) return;
   var base = me.src.replace(/embed\/site\.js.*$/, "");
   var p = location.pathname.replace(/\/+$/, "");
-  var page = window.TA_SITE_PAGE || (/^\/(shop_view|shop_cart|login|26|teabagbox|md)$/.test(p) ? "chrome-plain" : "");
+  var ON = /^\/(shop_view|shop_cart|login|26|teabagbox|md)$/;          // 켜진 페이지
+  var TRY = /^\/(site_join[a-z_]*|shop_mypage)$/;                        // 미리보기(localStorage.ta_site="1")에서만 켜지는 페이지
+  var page = window.TA_SITE_PAGE || (ON.test(p) || (flag === "1" && TRY.test(p)) ? "chrome-plain" : "");
   if (!page) return;
   var hide = document.createElement("style");                      // 기존 헤더·푸터가 잠깐 보였다 사라지지 않게 바로 숨김
   hide.textContent = "#doz_header_wrap,#doz_footer_wrap{display:none!important}";
