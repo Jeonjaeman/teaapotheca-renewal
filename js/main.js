@@ -43,8 +43,8 @@
     body.classList.remove("is-loading");
     setTimeout(function () { body.classList.add("open"); if (lenis) lenis.start(); }, 350);
   }
-  var poster = $(".vis__poster");
-  var minT = new Promise(function (r) { setTimeout(r, reduce ? 0 : 1300); });
+  var poster = $(".vis__poster, .subvis__img img");
+  var minT = new Promise(function (r) { setTimeout(r, reduce ? 0 : body.classList.contains("sub") ? 500 : 1300); });
   var imgT = new Promise(function (r) { if (!poster || poster.complete) r(); else { poster.onload = r; poster.onerror = r; } });
   Promise.all([minT, imgT]).then(open);
   setTimeout(open, 4500);
@@ -158,9 +158,10 @@
     $$("[data-parallax]").forEach(function (el) {
       gsap.fromTo(el, { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
     });
-    gsap.to(".vis__txt", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom 30%", scrub: true } });
-    gsap.to(".vis__media", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom top", scrub: true } });
-    gsap.from(".roast__txt .tit-en", { xPercent: -12, ease: "none", scrollTrigger: { trigger: ".roast", start: "top bottom", end: "center center", scrub: true } });
+    if ($(".subvis")) gsap.to(".subvis__txt", { yPercent: -24, opacity: 0, ease: "none", scrollTrigger: { trigger: ".subvis", start: "top top", end: "bottom 25%", scrub: true } });
+    if ($(".vis")) gsap.to(".vis__txt", { yPercent: -30, opacity: 0, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom 30%", scrub: true } });
+    if ($(".vis")) gsap.to(".vis__media", { yPercent: 14, ease: "none", scrollTrigger: { trigger: ".vis", start: "top top", end: "bottom top", scrub: true } });
+    if ($(".roast")) gsap.from(".roast__txt .tit-en", { xPercent: -12, ease: "none", scrollTrigger: { trigger: ".roast", start: "top bottom", end: "center center", scrub: true } });
   }
 
   /* ---------- 스크롤 프레임 시퀀스 ---------- */
@@ -287,6 +288,40 @@
       stage.addEventListener("pointermove", function (e) { var r = stage.getBoundingClientRect(); tx = e.clientX - r.left + 170; ty = e.clientY - r.top; });
       (function loop() { cx += (tx - cx) * 0.12; cy += (ty - cy) * 0.12; if (on || Math.abs(tx - cx) > 0.5) peek.style.left = cx + "px", peek.style.top = cy + "px"; requestAnimationFrame(loop); })();
     }
+  })();
+
+  /* ---------- SHOP: 카테고리 필터 ---------- */
+  (function () {
+    var tabs = $$(".shop__tabs button"), list = $(".shop__list"); if (!tabs.length || !list) return;
+    var items = $$("li", list), empty = $(".shop__empty");
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        var c = t.dataset.cat, n = 0;
+        tabs.forEach(function (o) { o.setAttribute("aria-pressed", o === t ? "true" : "false"); });
+        items.forEach(function (li) {
+          var show = c === "all" || li.dataset.cat === c;
+          li.classList.toggle("off", !show); li.classList.remove("in");
+          if (show) { li.classList.add("active"); void li.offsetWidth; li.style.animationDelay = (n * 0.08) + "s"; li.classList.add("in"); n++; }
+        });
+        if (empty) empty.classList.toggle("on", n === 0);
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    });
+  })();
+
+  /* ---------- SHOP: 가로 스크롤 블렌드 (데스크톱은 고정 후 가로 이동, 모바일은 스와이프) ---------- */
+  (function () {
+    var hz = $(".hz"); if (!hz) return;
+    var wrap = $(".hz__wrap", hz), track = $(".hz__track", hz), bar = $(".hz__bar i", hz), cnt = $(".hz__count b", hz), n = $$(".hz__item", hz).length;
+    function setP(p) { if (bar) bar.style.transform = "scaleX(" + p + ")"; if (cnt) cnt.textContent = String(Math.min(n, Math.floor(p * n * 0.999) + 1)).padStart(2, "0"); }
+    if (window.gsap && window.ScrollTrigger && !reduce && fine && window.innerWidth > 1100) {
+      hz.classList.add("hz--pin");
+      var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
+      gsap.to(track, { x: function () { return -dist(); }, ease: "none", scrollTrigger: { trigger: hz, start: "top top", end: function () { return "+=" + dist(); }, pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: function (st) { setP(st.progress); } } });
+    } else {
+      wrap.addEventListener("scroll", function () { var m = wrap.scrollWidth - wrap.clientWidth; setP(m > 0 ? wrap.scrollLeft / m : 0); }, { passive: true });
+    }
+    setP(0);
   })();
 
   window.addEventListener("load", function () { if (window.ScrollTrigger) ScrollTrigger.refresh(); });

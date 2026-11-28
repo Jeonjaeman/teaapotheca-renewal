@@ -3,7 +3,8 @@
 현 사이트(https://teaapotheca.com, 아임웹)의 **내용은 그대로 두고** 디자인과 구성만 새로 짠 메인 페이지 시안입니다.
 레퍼런스는 코르디아 서울드래곤시티(https://cordia.co.kr)입니다.
 
-- 정적 사이트: `index.html` · `css/style.css` · `js/main.js` · `js/leaves.js`
+- 정적 사이트: `index.html` · `about.html` · `shop.html` · `class.html` · `css/style.css` · `js/main.js` · `js/leaves.js`
+- 서브페이지 세 장은 `python tools/build_sub.py`로 만듭니다(공통 머리·꼬리를 한곳에서 관리). 고칠 때는 이 스크립트를 고친 뒤 다시 실행합니다.
 - 로컬 실행: `python -m http.server 4173` 후 http://localhost:4173
 
 ## 1. 현 사이트 분석 (2026-11-28 수집)
@@ -50,7 +51,15 @@
 | 12 | B2B | 납품 안내, 4개 항목 | 유리 카드 틸트 |
 | 13 | 인스타그램 · 푸터 | 계정, 사업자 정보 | — |
 
-쇼핑·로그인·게시판 링크는 현 사이트(teaapotheca.com) 주소로 연결됩니다.
+### 서브페이지
+
+| 페이지 | 내용(기존 문구 유지) | 연출 |
+|---|---|---|
+| `about.html` | ABOUT 인사말 전문, 대한명인 정보, Teaology | 고정 인물 사진 + 연도 숫자(2004·2018), 패럴랙스 전폭 이미지, 흐르는 블렌드 이름 띠 |
+| `shop.html` | 대표 4종·가격, 분류(tea bag box / Iced tea bag / Gift Set), 블렌드 8종 설명, 납품 안내 | 분류 필터, 3D 틸트, 화면 고정 가로 스크롤(모바일은 스와이프) |
+| `class.html` | 원데이 클래스 일정·장소·정원·수강료, 실무 전문가 양성과정 3급 안내·신청서 항목, 연락처 | 요일 표, 고정 제목 + 흐르는 항목, 시간 카드 틸트 |
+
+상세·결제, 클래스 예약 달력, 과정 신청서 작성, 로그인·게시판은 현 사이트(teaapotheca.com) 주소로 연결됩니다.
 
 ## 4. 이미지·영상 출처
 
@@ -59,6 +68,7 @@
 | `assets/img/p_*.jpg`, `lib_*.jpg`, `blender.jpg`, `logo.png`, `hero_poster.jpg`, `assets/insta/*` | 현 사이트·인스타그램의 기존 자료 |
 | `assets/img/story·library·before·after·class·b2b·roast.webp` | sunra(nano-banana-pro, 2K) 생성 |
 | `assets/seq/f_001~121.webp` | sunra(seedance-2.0, 1080p 6초) 영상에서 추출 |
+| `assets/img/sub/*` | 현 사이트의 기존 자료(블렌드 원료 8종, 분류 배너, ABOUT 사진, 클래스 안내 이미지) |
 | 히어로·필름 영상 | 고객 유튜브 영상 임베드 |
 
 sunra 생성물은 분위기용 연출 컷이며, 제품 사진은 모두 기존 실물 사진입니다.
