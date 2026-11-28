@@ -24,10 +24,17 @@
   function js(src, mod) { return new Promise(function (r) { var s = document.createElement("script"); if (mod) s.type = "module"; s.src = src; s.onload = r; s.onerror = r; document.body.appendChild(s); }); }
 
   css("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@400;500;600&display=swap");
-  mount.style.minHeight = "100vh"; mount.style.background = "#131a2b";
-  Promise.all([css(base + "embed/ta.css" + v), fetch(base + "embed/" + page + ".html" + v).then(function (r) { return r.text(); })])
+  var inline = !!mount.querySelector(".ta-root");       // 본문이 위젯에 직접 들어 있으면 불러오지 않음
+  var pre = document.createElement("style");            // 스타일이 오기 전 날것의 본문이 보이지 않게
+  pre.textContent = "#ta-mount:not(.ta-ready){background:#131a2b;min-height:60vh}#ta-mount:not(.ta-ready)>.ta-root{visibility:hidden;max-height:100vh;overflow:hidden}";
+  document.head.appendChild(pre);
+  Promise.all([css(base + "embed/ta.css" + v), inline ? null : fetch(base + "embed/" + page + ".html" + v).then(function (r) { return r.text(); })])
     .then(function (res) {
-      mount.innerHTML = res[1]; mount.style.minHeight = ""; mount.style.background = "";
+      if (res[1] != null) mount.innerHTML = res[1];
+      var ft = mount.querySelector(".ta-foot"), nf = document.getElementById("doz_footer_wrap");   // 기능 페이지: 푸터를 본문 맨 아래로
+      if (ft && nf && nf.parentNode) nf.parentNode.insertBefore(ft, nf);
+      if (page === "chrome") document.body.classList.add("ta-chrome");
+      mount.classList.add("ta-ready");
       return (window.gsap ? Promise.resolve() : js("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"));
     })
     .then(function () { return window.ScrollTrigger ? null : js("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"); })

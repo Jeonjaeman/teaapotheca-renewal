@@ -1,0 +1,188 @@
+<div id="ta-mount" data-page="shop">
+<div class="ta-root" id="top">
+<header class="hd">
+<div class="hd__in">
+<p class="hd__logo"><a href="/" aria-label="tea Apotheca 홈">
+<img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/logo.png" alt="" width="46" height="46">
+<span>tea Apotheca</span>
+</a></p>
+<nav class="hd__nav" aria-label="주 메뉴">
+<ul class="lef">
+<li><a href="/About">ABOUT</a></li>
+<li><a href="/teabag" class="cur" aria-current="page">SHOP</a></li>
+<li><a href="/teaclass">TEA CLASS</a></li>
+<li><a href="/#library">BLEND LIBRARY</a></li>
+</ul>
+<ul class="rig">
+<li><a href="/business">B2B</a></li>
+<li><a href="/community">COMMUNITY</a></li>
+<li><a data-ta="login" href="/login">LOGIN</a></li>
+<li><a data-ta="cart" href="/shop_cart">CART<i></i></a></li>
+<li class="tel"><a href="tel:043-715-1541">043-715-1541</a></li>
+</ul>
+</nav>
+<button class="hd__ham" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i></button>
+</div>
+</header>
+<div class="mnav" aria-hidden="true">
+<ul>
+<li><a href="/">HOME</a></li>
+<li><a href="/About">ABOUT</a></li>
+<li><a href="/teabag">SHOP</a></li>
+<li><a href="/teaclass">TEA CLASS</a></li>
+<li><a href="/#library">BLEND LIBRARY</a></li>
+<li><a href="/business">B2B</a></li>
+<li><a href="/community">COMMUNITY</a></li>
+<li class="sm"><a data-ta="cart" href="/shop_cart">CART<i></i></a><a data-ta="login" href="/login">LOGIN</a><a href="https://teaapotheca-en.imweb.me/">EN</a></li>
+</ul>
+<p>고객센터 043-715-1541 · 평일 10:00–16:00</p>
+</div>
+<section class="subvis">
+<div class="subvis__img"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/hero_shop.webp" alt="파란 바탕 위에 놓인 티아포테카 티백"></div>
+<div class="subvis__shade"></div>
+<div class="subvis__txt">
+<p class="eyebrow rv"><span>SHOP · SIGNATURE BLENDS</span></p>
+<h1 class="subvis__en rv"><span><em>Signature</em> Blends</span></h1>
+<p class="subvis__ko rv"><span>티아포테카 제품</span></p>
+</div>
+<p class="subvis__path"><a href="/">HOME</a><i>/</i><span>SHOP</span></p>
+</section>
+<section class="shop" id="products">
+<p class="ver" aria-hidden="true">SHOP · TEA APOTHECA</p>
+<div class="sec-head">
+<p class="eyebrow mo">SIGNATURE BLENDS</p>
+<h2 class="tit-ko mo">티아포테카 제품</h2>
+</div>
+<div class="shop__tabs mo" role="group" aria-label="제품 분류">
+<button data-cat="all" aria-pressed="true">All<sup>4</sup></button>
+<button data-cat="box" aria-pressed="false">tea bag box<sup>2</sup></button>
+<button data-cat="iced" aria-pressed="false">Iced tea bag<sup>2</sup></button>
+<button data-cat="gift" aria-pressed="false">Gift Set<sup>0</sup></button>
+</div>
+<ul class="shop__list">
+<li class="mo" data-cat="box"><a class="card" href="/shop_view/?idx=44">
+<div class="card__img tilt"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/p_danpatt.jpg" alt="단팥차 Danpatt" loading="lazy"><b class="glare"></b></div>
+<small>HOT · 특허 로스팅</small><strong>Danpatt</strong><em>단팥차 · 15티백</em>
+<p>구운 국산 팥과 나한과, 설탕 없이 달큰한 한 잔</p><span class="price">25,000원</span><span class="go">상세 보기</span>
+</a></li>
+<li class="mo" data-cat="box"><a class="card" href="/shop_view/?idx=60">
+<div class="card__img tilt"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/p_mogwa.jpg" alt="골든 모과 #24 Golden Mogwa" loading="lazy"><b class="glare"></b></div>
+<small>HOT &amp; ICED</small><strong>Golden Mogwa #24</strong><em>골든 모과 #24 · 15티백</em>
+<p>모과·유자·생강·강황, 가볍고 향긋한 금빛 한 잔</p><span class="price">25,000원</span><span class="go">상세 보기</span>
+</a></li>
+<li class="mo" data-cat="iced"><a class="card" href="/shop_view/?idx=37">
+<div class="card__img tilt"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/p_fruit.jpg" alt="프룻 딜라잇 Fruit Delight" loading="lazy"><b class="glare"></b></div>
+<small>ICED TEA BAG</small><strong>Fruit Delight</strong><em>프룻 딜라잇 · 리얼 허브 아이스티</em>
+<p>히비스커스와 과일이 어우러진 루비빛 아이스티</p><span class="price">25,000원</span><span class="go">상세 보기</span>
+</a></li>
+<li class="mo" data-cat="iced"><a class="card" href="/shop_view/?idx=38">
+<div class="card__img tilt"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/p_amazon.jpg" alt="스피릿 오브 아마존 Spirit of Amazon" loading="lazy"><b class="glare"></b></div>
+<small>ICED TEA BAG</small><strong>Spirit of Amazon</strong><em>스피릿 오브 아마존 · 리얼 허브 아이스티</em>
+<p>루이보스·허니부시, 달큰하고 둥근 트로피컬 아이스티</p><span class="price">25,000원</span><span class="go">상세 보기</span>
+</a></li>
+</ul>
+<p class="shop__empty" aria-live="polite">해당 카테고리에 상품이 없습니다.</p>
+<p class="shop__note mo">주문·결제는 상세 페이지에서 이어집니다. · 고객센터 043-715-1541 (평일 10:00–16:00)</p>
+</section>
+<section class="hz" id="blends">
+<div class="hz__head">
+<div>
+<p class="eyebrow gold">HERBAL INFUSION</p>
+<h2 class="tit-en light"><em>Herbal</em> Infusion</h2>
+<h3 class="tit-ko sm light">티아포테카 블렌드</h3>
+</div>
+<p class="hz__count"><b>01</b> / 08</p>
+</div>
+<div class="hz__wrap">
+<div class="hz__track">
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_1.webp" alt="골든 모과 #24 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>01</small><strong>Golden Mogwa #24</strong><em>골든 모과 #24</em>
+<p>모과와 유자껍질, 생강에 강황을 더해 금빛으로 우러나는 블렌딩 티입니다. 가볍고 향긋한 단맛이 특징입니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_2.webp" alt="퍼플 브리즈 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>02</small><strong>Purple Breeze</strong><em>퍼플 브리즈</em>
+<p>부드러운 라벤더 향과 베리류의 단맛이 어우러진 허벌 인퓨전입니다. 하루를 차분하게 마무리하는 저녁 시간에 잘 어울립니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_3.webp" alt="시트릭 로즈가든 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>03</small><strong>Citric Rose Garden</strong><em>시트릭 로즈가든</em>
+<p>제주 진피의 상큼한 시트러스 향에 청량함을 더한 티 블렌드입니다. 기름진 식사 후 입안을 산뜻하게 정돈해 줍니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_4.webp" alt="올 어바웃 로터스 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>04</small><strong>All about Lotus</strong><em>올 어바웃 로터스</em>
+<p>연꽃잎, 연꽃술, 연근까지 연의 모든 것을 블렌딩한 허벌 인퓨전입니다. 은은하고 차분한 향이 특징입니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_5.webp" alt="쥬쥬브 시나몬 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>05</small><strong>Jujube Cinnamon</strong><em>쥬쥬브 시나몬</em>
+<p>은은한 달콤함이 감도는 시나몬과 대추, 생강이 어우러져 향긋하고 따뜻한 허브 블렌딩 티입니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_6.webp" alt="스피릿 오브 아마존 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>06</small><strong>Spirit of Amazon</strong><em>스피릿 오브 아마존</em>
+<p>부드러운 루이보스와 허니부시에 열대 과일의 풍미를 더한 허벌 인퓨전입니다. 카페인이 없어 누구나 편하게 즐기기 좋습니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_7.webp" alt="프룻 딜라잇 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>07</small><strong>Fruit Delight</strong><em>프룻 딜라잇</em>
+<p>과일의 자연스러운 단맛과 신맛에 플로럴한 아로마가 더해진 허벌 인퓨전입니다.</p>
+</article>
+<article class="hz__item">
+<div class="hz__ph"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/bl_8.webp" alt="바이탈 민트 블렌드 원료" width="560" height="560" loading="lazy"></div>
+<small>08</small><strong>Vital Mint</strong><em>바이탈 민트</em>
+<p>청량하고 상큼한 느낌의 허벌 인퓨전입니다. 식사 후 입안을 산뜻하게 정돈해 줍니다.</p>
+</article>
+</div>
+</div>
+<div class="hz__bar" aria-hidden="true"><i></i></div>
+</section>
+<section class="gift">
+<div class="gift__img"><div data-parallax><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/sub/gift.webp" alt="티아포테카 선물 상자와 티백 구성" loading="lazy"></div></div>
+<div class="gift__txt">
+<p class="eyebrow mo">FOR CAFÉ &amp; BUSINESS</p>
+<h2 class="tit-en mo">For Café <em>&amp;</em> Business</h2>
+<h3 class="tit-ko mo">카페와 기업을 위한<br>블렌딩 티 납품</h3>
+<p class="mo">여러 기업과 카페 브랜드의 제품과 티 메뉴를 개발하고 공급해 온 블렌딩으로, 매장의 메뉴와 브랜드에 맞는 차를 만들어 드립니다. 사업자 전용 도매가는 문의 시 안내해 드립니다.</p>
+<ul class="mo">
+<li><small>SUPPLY</small>티백 · 리프티(벌크) 공급</li>
+<li><small>MENU</small>아이스티 등 음료 메뉴 개발</li>
+<li><small>CUSTOM</small>브랜드 맞춤 블렌딩</li>
+<li><small>GIFT</small>기업 선물 · 대량 주문</li>
+</ul>
+<div class="btns mo">
+<a class="pill pill--navy" href="/business">납품 안내 보기</a>
+<a class="pill pill--line dark" href="mailto:soyounlee03@gmail.com">이메일 문의</a>
+</div>
+</div>
+</section>
+<section class="next" aria-label="다른 페이지">
+<a href="/About"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/story.webp" alt="" loading="lazy"><small>ABOUT</small><strong>The Blender</strong><span>블렌더 이소연의 이야기</span></a>
+<a href="/teaclass"><img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/class.webp" alt="" loading="lazy"><small>TEA CLASS</small><strong>Blend Your Own</strong><span>나만의 차를 블렌딩하는 원데이 클래스</span></a>
+</section>
+<footer class="ft">
+<div class="ft__in">
+<div class="ft__info">
+<ul class="ft__nav">
+<li><a href="/">HOME</a></li><li><a href="/About">ABOUT</a></li><li><a href="/teabag">SHOP</a></li><li><a href="/teaclass">TEA CLASS</a></li><li><a href="/community">COMMUNITY</a></li><li><a href="/business">B2B</a></li>
+</ul>
+<p>고객센터 043-715-1541 (평일 10:00–16:00) · <a href="mailto:teaapotheca@naver.com">teaapotheca@naver.com</a></p>
+<p>비즈니스·제휴 <a href="mailto:soyounlee03@gmail.com">soyounlee03@gmail.com</a></p>
+<p>Instagram <a href="https://www.instagram.com/teaapotheca" target="_blank" rel="noopener">@teaapotheca</a> · 블렌더 <a href="https://www.instagram.com/masterteana" target="_blank" rel="noopener">@masterteana</a></p>
+<p class="biz">상호명: 조인젠블렌드 <i>|</i> 대표자: 이소연 <i>|</i> 사업장주소: 충북 청주시 흥덕구 옥산면 가락길 60 (가락리, 흥덕코오롱하늘채아파트) <i>|</i> 연락처: 0437151541<br>사업자등록번호: 834-18-02099 <i>|</i> 통신판매업신고번호: 2024-충북청주-1731 <i>|</i> 대표자 이메일: teaapotheca@naver.com <i>|</i> 호스팅 제공자: (주)아임웹</p>
+<p class="pol"><a href="/?mode=policy">이용약관</a><a href="/?mode=privacy"><b>개인정보처리방침</b></a><a href="https://teaapotheca-en.imweb.me/">ENGLISH</a></p>
+<p class="copy">Copyright ⓒ 2026 티아포테카 tea Apotheca | 대한명인 이소연의 블렌딩 티 All rights reserved.</p>
+</div>
+<div class="ft__logo">
+<p><em>Blending the present into tradition</em></p>
+<img src="https://demo.tengtengsoft.kr/teaapotheca-renewal/assets/img/logo.png" alt="" width="110" height="110" loading="lazy">
+<strong>tea Apotheca</strong>
+<small>KOREAN BLENDED TEA · SINCE 2004</small>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<script src="https://demo.tengtengsoft.kr/teaapotheca-renewal/embed/loader.js"></script>

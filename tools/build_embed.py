@@ -82,18 +82,38 @@ GUARD = """/* tea Apotheca — 아임웹 삽입용 (자동 생성: tools/build_e
 .ta-root canvas{display:block}
 body.ta-on #doz_header_wrap,body.ta-on #doz_footer_wrap{display:none!important}
 body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
+#ta-mount:not(.ta-ready){background:#131a2b;min-height:60vh}
+#ta-mount:not(.ta-ready)>.ta-root{visibility:hidden;max-height:100vh;overflow:hidden}
+.ta-root .subvis--s{height:min(54svh,540px);min-height:360px}
+.ta-root .subvis--s .subvis__en{font-size:clamp(44px,6.6vw,108px)}
+body.ta-chrome{background:#efe9df}
+body.ta-chrome main{padding-bottom:clamp(60px,8vw,120px)}
 """
 io.open("embed/ta.css", "w", encoding="utf-8", newline="\n").write(GUARD + scope(src) + "\n.ta-root.ta-root{--promo:0px}\n")
 
 # ---------------------------------------------------------------- 본문 조각 (페이지별)
-# 아임웹 숨김 페이지 주소. 최종 교체 때 이 표만 바꾸면 됩니다.
-ROUTE = {"index": "/renewal", "about": "/renewal-about", "shop": "/renewal-shop", "class": "/renewal-class", "b2b": "/renewal-b2b", "community": "/renewal-community"}
+# 2026-11-29 실제 메뉴 주소로 교체. B2B 안내는 새 공개 페이지(/business), 기존 /29(도매·로그인)는 그대로 둠.
+ROUTE = {"index": "/", "about": "/About", "shop": "/teabag", "class": "/teaclass", "b2b": "/business", "community": "/community"}
 PAGES = {"main": "index", "about": "about", "shop": "shop", "class": "class", "b2b": "b2b", "community": "community"}
+os.makedirs("embed/widget", exist_ok=True)
 
 
 def part(html, pat):
     m = re.search(pat, html, re.S)
     return m.group(0) if m else ""
+
+
+def widget(frag, page):
+    """아임웹 코드 위젯에 그대로 붙여 넣는 코드: 본문을 직접 담아 검색엔진이 읽을 수 있게 함."""
+    body = "\n".join(l.strip() for l in frag.splitlines() if l.strip())
+    return f'<div id="ta-mount" data-page="{page}">\n{body}\n</div>\n<script src="{BASE}embed/loader.js"></script>\n'
+
+
+def localize(frag):
+    for k, v in ROUTE.items():                                  # 페이지 간 이동 주소
+        frag = re.sub(rf'href="{k}\.html(#[\w-]+)?"', lambda m, v=v: f'href="{v}{m.group(1) or ""}"', frag)
+    frag = frag.replace(f'href="{SITE}/', 'href="/')            # 같은 사이트 안에서는 상대 주소
+    return frag.replace('src="assets/', f'src="{BASE}assets/')
 
 
 sizes = []
@@ -105,12 +125,33 @@ for name, src_name in PAGES.items():
     foot = part(html, r'<footer class="ft">.*?</footer>\n')
     main = re.search(r'<main id="top">(.*?)</main>', html, re.S).group(1)
     frag = f'<div class="ta-root" id="top">\n{head_}{mnav}{film}{main}{foot}</div>\n'
-    for k, v in ROUTE.items():                                  # 페이지 간 이동은 숨김 페이지끼리
-        frag = re.sub(rf'href="{k}\.html(#[\w-]+)?"', lambda m, v=v: f'href="{v}{m.group(1) or ""}"', frag)
-    frag = frag.replace(f'href="{SITE}/', 'href="/')            # 같은 사이트 안에서는 상대 주소
-    frag = frag.replace('src="assets/', f'src="{BASE}assets/')
+    frag = localize(frag)
     io.open(f"embed/{name}.html", "w", encoding="utf-8", newline="\n").write(frag)
+    io.open(f"embed/widget/{name}.txt", "w", encoding="utf-8", newline="\n").write(widget(frag, name))
     sizes.append(f"{name} {len(frag)}")
+    if name == "about":
+        CHROME_HEAD, CHROME_MNAV, CHROME_FOOT = head_, mnav, foot
+
+# ---------------------------------------------------------------- 기능 페이지용 틀 (신청서·게시판·도매)
+# 아임웹 고유 기능(입력폼·달력·게시판·상품 목록)은 그대로 두고, 위에 시안 헤더와 타이틀을, 아래에 시안 푸터를 붙입니다.
+CHROME = {
+    "teaclasscontact": ("TEA CLASS", "TEA CLASS · 신청하기", "<em>Tea Blending</em> Course", "티 블렌딩 실무 전문가 양성과정 3급 신청하기", "assets/img/class.webp"),
+    "classtime": ("TEA CLASS", "TEA CLASS · CLASS TIME", "<em>Class</em> Time", "클래스 일정", "assets/img/class.webp"),
+    "notice": ("COMMUNITY", "COMMUNITY", "<em>Notice</em>", "Notice", "assets/img/library.webp"),
+    "qna": ("COMMUNITY", "COMMUNITY", "<em>Q</em>&amp;A", "Q&amp;A", "assets/img/library.webp"),
+    "inquiry": ("COMMUNITY", "COMMUNITY · B2B", "<em>Business</em> Inquiry", "비즈니스 문의", "assets/img/b2b.webp"),
+    "wholesale": ("B2B", "B2B · FOR CAFÉ &amp; BUSINESS", "For Café <em>&amp;</em> Business", "B2B", "assets/img/b2b.webp"),
+    "wholesale-teabag": ("B2B", "B2B", "<em>tea</em> bag", "tea bag", "assets/img/b2b.webp"),
+    "wholesale-blended": ("B2B", "B2B", "<em>blended</em> tea", "blended tea", "assets/img/b2b.webp"),
+}
+for key, (cur, eyebrow, en, ko, img) in CHROME.items():
+    hd = CHROME_HEAD.replace(' class="cur" aria-current="page"', "")
+    hd = hd.replace(f">{cur}</a>", f' class="cur">{cur}</a>', 1)
+    hero = (f'<section class="subvis subvis--s">\n<div class="subvis__img"><img src="{img}" alt=""></div>\n<div class="subvis__shade"></div>\n'
+            f'<div class="subvis__txt">\n<p class="eyebrow rv"><span>{eyebrow}</span></p>\n<h1 class="subvis__en rv"><span>{en}</span></h1>\n<p class="subvis__ko rv"><span>{ko}</span></p>\n</div>\n</section>\n')
+    frag = localize(f'<div class="ta-root" id="top">\n{hd}{CHROME_MNAV}{hero}</div>\n<div class="ta-root ta-foot">\n{CHROME_FOOT}</div>\n')
+    io.open(f"embed/widget/chrome-{key}.txt", "w", encoding="utf-8", newline="\n").write(widget(frag, "chrome"))
+    sizes.append(f"chrome-{key} {len(frag)}")
 
 # ---------------------------------------------------------------- 로컬 점검용 흉내 페이지
 V = "https://vendor-cdn.imweb.me/css/"
