@@ -96,6 +96,19 @@
       es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("active"); io.unobserve(e.target); } });   // 빠르게 지나친 요소도 표시
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
     mos.forEach(function (el) { io.observe(el); });
+    // 한 번에 건너뛴 구간(앵커 이동·End 키)의 요소는 관찰자가 놓치므로 스크롤 때 직접 표시
+    var sweepT = 0;
+    window.addEventListener("scroll", function () {
+      if (sweepT) return;
+      sweepT = setTimeout(function () {
+        sweepT = 0;
+        mos = mos.filter(function (el) {
+          if (el.classList.contains("active")) return false;
+          if (el.getBoundingClientRect().bottom < 0) { el.classList.add("active"); io.unobserve(el); return false; }
+          return true;
+        });
+      }, 200);
+    }, { passive: true });
   } else mos.forEach(function (el) { el.classList.add("active"); });
   $$(".lib__list li").forEach(function (li, i) { li.style.transitionDelay = (i * 0.055) + "s, " + (i * 0.055) + "s, 0s"; });
 
