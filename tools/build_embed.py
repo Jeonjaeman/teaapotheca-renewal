@@ -160,8 +160,8 @@ for key, (cur, eyebrow, en, ko, img) in CHROME.items():
 
 # ---------------------------------------------------------------- 공통 코드로 붙이는 틀 (embed/site.js 가 불러옴)
 # 위젯을 놓을 수 없는 시스템 페이지(상품 상세·장바구니·로그인)와 SHOP 하위 분류. 본문은 아임웹 그대로.
-# chrome-plain: 밝은 헤더 + 여백 (상품 상세·장바구니·로그인·Gift Set) / chrome-over: 페이지 자체 배너 위에 투명 헤더만 얹음 (Iced tea bag·tea bag box)
-for key in ("chrome-plain", "chrome-over"):
+# chrome-plain: 밝은 헤더 + 여백. (분류 페이지 자체 배너 위에 투명 헤더를 얹는 방식은 배너 글자와 로고가 겹쳐서 쓰지 않음)
+for key in ("chrome-plain",):
     hd = CHROME_HEAD.replace(' class="cur" aria-current="page"', "").replace(">SHOP</a>", ' class="cur">SHOP</a>', 1)
     hero = ""
     if key == "chrome-plain":

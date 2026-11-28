@@ -12,9 +12,8 @@
   try { var f = localStorage.getItem("ta_site"); if (f === "1") LIVE = true; if (f === "0") LIVE = false; } catch (e) {}
   if (!LIVE && !window.TA_SITE_PAGE) return;
   var base = me.src.replace(/embed\/site\.js.*$/, "");
-  var p = location.pathname.replace(/\/+$/, ""), detail = /[?&]idx=\d/.test(location.search);
-  var CAT = { "/26": "chrome-over", "/teabagbox": "chrome-over", "/md": "chrome-plain" };   // over: 페이지 자체 배너 위에 투명 헤더
-  var page = window.TA_SITE_PAGE || (/^\/(shop_view|shop_cart|login)$/.test(p) ? "chrome-plain" : CAT[p] ? (detail ? "chrome-plain" : CAT[p]) : "");
+  var p = location.pathname.replace(/\/+$/, "");
+  var page = window.TA_SITE_PAGE || (/^\/(shop_view|shop_cart|login|26|teabagbox|md)$/.test(p) ? "chrome-plain" : "");
   if (!page) return;
   function run() {
     if (document.getElementById("ta-mount")) return;               // 이미 위젯으로 붙인 페이지
