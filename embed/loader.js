@@ -9,6 +9,8 @@
   if (!mount || mount.dataset.done) return;
   mount.dataset.done = "1";
   var page = mount.dataset.page || "main";
+  var byPath = location.pathname.match(/\/renewal-([a-z0-9]+)/);     // 주소로 페이지를 정함: /renewal-about → about
+  if (byPath) page = byPath[1];
   var v = "?v=" + (mount.dataset.v || new Date().toISOString().slice(0, 13));
   window.TA_BASE = base; window.TA_EMBED = true;
   if (mount.dataset.chrome !== "native") {             // 아임웹 기본 헤더·푸터를 이 페이지에서만 숨김 (깜빡임 없이 바로)

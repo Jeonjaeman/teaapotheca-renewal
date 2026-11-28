@@ -85,20 +85,32 @@ body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
 """
 io.open("embed/ta.css", "w", encoding="utf-8", newline="\n").write(GUARD + scope(src) + "\n.ta-root.ta-root{--promo:0px}\n")
 
-# ---------------------------------------------------------------- 본문 조각
-html = io.open("index.html", encoding="utf-8").read()
-film = re.search(r'<div class="film".*?\n</div>\n', html, re.S).group(0)
-head_ = re.search(r'<header class="hd">.*?</header>\n', html, re.S).group(0)
-mnav = re.search(r'<div class="mnav".*?\n</div>\n', html, re.S).group(0)
-foot = re.search(r'<footer class="ft">.*?</footer>\n', html, re.S).group(0)
-main = re.search(r'<main id="top">(.*?)</main>', html, re.S).group(1)
-frag = f'<div class="ta-root" id="top">\n{head_}{mnav}{film}{main}{foot}</div>\n'
-LINKS = {"about.html": "/About", "shop.html": "/teabag", "class.html#pro": "/teaclasscontact", "class.html": "/teaclass", "b2b.html": "/29", "community.html": "/community", "index.html": "/"}
-for k, v in LINKS.items():
-    frag = frag.replace(f'href="{k}"', f'href="{v}"')
-frag = frag.replace(f'href="{SITE}/', 'href="/')            # 같은 사이트 안에서는 상대 주소
-frag = frag.replace('src="assets/', f'src="{BASE}assets/')
-io.open("embed/main.html", "w", encoding="utf-8", newline="\n").write(frag)
+# ---------------------------------------------------------------- 본문 조각 (페이지별)
+# 아임웹 숨김 페이지 주소. 최종 교체 때 이 표만 바꾸면 됩니다.
+ROUTE = {"index": "/renewal", "about": "/renewal-about", "shop": "/renewal-shop", "class": "/renewal-class", "b2b": "/renewal-b2b", "community": "/renewal-community"}
+PAGES = {"main": "index", "about": "about", "shop": "shop", "class": "class", "b2b": "b2b", "community": "community"}
+
+
+def part(html, pat):
+    m = re.search(pat, html, re.S)
+    return m.group(0) if m else ""
+
+
+sizes = []
+for name, src_name in PAGES.items():
+    html = io.open(f"{src_name}.html", encoding="utf-8").read()
+    head_ = part(html, r'<header class="hd">.*?</header>\n')
+    mnav = part(html, r'<div class="mnav".*?\n</div>\n')
+    film = part(html, r'<div class="film".*?\n</div>\n')
+    foot = part(html, r'<footer class="ft">.*?</footer>\n')
+    main = re.search(r'<main id="top">(.*?)</main>', html, re.S).group(1)
+    frag = f'<div class="ta-root" id="top">\n{head_}{mnav}{film}{main}{foot}</div>\n'
+    for k, v in ROUTE.items():                                  # 페이지 간 이동은 숨김 페이지끼리
+        frag = re.sub(rf'href="{k}\.html(#[\w-]+)?"', lambda m, v=v: f'href="{v}{m.group(1) or ""}"', frag)
+    frag = frag.replace(f'href="{SITE}/', 'href="/')            # 같은 사이트 안에서는 상대 주소
+    frag = frag.replace('src="assets/', f'src="{BASE}assets/')
+    io.open(f"embed/{name}.html", "w", encoding="utf-8", newline="\n").write(frag)
+    sizes.append(f"{name} {len(frag)}")
 
 # ---------------------------------------------------------------- 로컬 점검용 흉내 페이지
 V = "https://vendor-cdn.imweb.me/css/"
@@ -110,10 +122,11 @@ test = f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name
 <header id="doz_header_wrap" style="height:70px;background:#fff;display:flex;gap:20px;align-items:center;justify-content:center;font:14px sans-serif">아임웹 기본 헤더 (숨겨져야 함) <a href="javascript:;" onclick="window.__loginOpened=1;/*openLogin*/">Login</a> <a href="/shop_cart">장바구니<sup class="badge _shop_cart_badge_cnt_wrap">3</sup></a></header>
 <main><div class="section_wrap"><div class="inside"><div class="widget">
 <div id="ta-mount" data-page="main"></div>
+<script>var q=new URLSearchParams(location.search).get("page");if(q)document.getElementById("ta-mount").dataset.page=q;</script>
 <script src="loader.js"></script>
 </div></div></div></main>
 <footer id="doz_footer_wrap" style="padding:60px;background:#f3efe6;font:13px sans-serif;text-align:center">아임웹 기본 푸터 자리 (흉내)</footer>
 </body></html>
 """
 io.open("embed/test.html", "w", encoding="utf-8", newline="\n").write(test)
-print("ta.css", os.path.getsize("embed/ta.css"), "main.html", os.path.getsize("embed/main.html"))
+print("ta.css", os.path.getsize("embed/ta.css"), "|", ", ".join(sizes))
