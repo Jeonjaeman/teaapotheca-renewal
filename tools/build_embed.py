@@ -88,7 +88,9 @@ body.ta-on .section_wrap:has(#ta-mount){padding:0!important}
 .ta-root .subvis.subvis--s .subvis__en{font-size:clamp(44px,6.6vw,108px)}
 .ta-root .ta-hero2{display:none!important}
 .ta-root .ta-sp{height:70px}
-@media(max-width:900px){.ta-root .ta-sp{height:62px}}
+body.shop_view .ta-root .ta-sp,body.shop_cart .ta-root .ta-sp{height:0}
+body.login .ta-root .ta-sp{height:130px}
+@media(max-width:900px){.ta-root .ta-sp{height:62px}body.login .ta-root .ta-sp{height:96px}}
 body.ta-chrome{background:#efe9df}
 body.ta-chrome main{padding-bottom:clamp(60px,8vw,120px)}
 """
@@ -158,21 +160,13 @@ for key, (cur, eyebrow, en, ko, img) in CHROME.items():
 
 # ---------------------------------------------------------------- 공통 코드로 붙이는 틀 (embed/site.js 가 불러옴)
 # 위젯을 놓을 수 없는 시스템 페이지(상품 상세·장바구니·로그인)와 SHOP 하위 분류. 본문은 아임웹 그대로.
-SITE_CHROME = {
-    "chrome-plain": None,                                         # 타이틀 없이 헤더·푸터만
-    "chrome-iced": ("SHOP · ICED TEA BAG", "<em>Iced</em> tea bag", "아이스 티백", "assets/img/sub/hero_shop.webp"),
-    "chrome-box": ("SHOP · TEA BAG BOX", "<em>tea bag</em> box", "티백 박스", "assets/img/sub/hero_shop.webp"),
-    "chrome-gift": ("SHOP · GIFT SET", "<em>Gift</em> Set", "선물 세트", "assets/img/sub/gift.webp"),
-}
-for key, v in SITE_CHROME.items():
+# chrome-plain: 밝은 헤더 + 여백 (상품 상세·장바구니·로그인·Gift Set) / chrome-over: 페이지 자체 배너 위에 투명 헤더만 얹음 (Iced tea bag·tea bag box)
+for key in ("chrome-plain", "chrome-over"):
     hd = CHROME_HEAD.replace(' class="cur" aria-current="page"', "").replace(">SHOP</a>", ' class="cur">SHOP</a>', 1)
-    if v is None:
+    hero = ""
+    if key == "chrome-plain":
         hd = hd.replace('<header class="hd">', '<header class="hd bl" data-solid>', 1)
         hero = '<div class="ta-sp"></div>\n'
-    else:
-        eyebrow, en, ko, img = v
-        hero = (f'<section class="subvis subvis--s">\n<div class="subvis__img"><img src="{img}" alt=""></div>\n<div class="subvis__shade"></div>\n'
-                f'<div class="subvis__txt">\n<p class="eyebrow rv"><span>{eyebrow}</span></p>\n<h1 class="subvis__en rv"><span>{en}</span></h1>\n<p class="subvis__ko rv"><span>{ko}</span></p>\n</div>\n</section>\n')
     frag = localize(f'<div class="ta-root" id="top">\n{hd}{CHROME_MNAV}{hero}</div>\n<div class="ta-root ta-foot">\n{CHROME_FOOT}</div>\n')
     io.open(f"embed/{key}.html", "w", encoding="utf-8", newline="\n").write(frag)
     sizes.append(f"{key} {len(frag)}")

@@ -13,7 +13,7 @@
   if (!LIVE && !window.TA_SITE_PAGE) return;
   var base = me.src.replace(/embed\/site\.js.*$/, "");
   var p = location.pathname.replace(/\/+$/, ""), detail = /[?&]idx=\d/.test(location.search);
-  var CAT = { "/26": "chrome-iced", "/teabagbox": "chrome-box", "/md": "chrome-gift" };
+  var CAT = { "/26": "chrome-over", "/teabagbox": "chrome-over", "/md": "chrome-plain" };   // over: 페이지 자체 배너 위에 투명 헤더
   var page = window.TA_SITE_PAGE || (/^\/(shop_view|shop_cart|login)$/.test(p) ? "chrome-plain" : CAT[p] ? (detail ? "chrome-plain" : CAT[p]) : "");
   if (!page) return;
   function run() {
