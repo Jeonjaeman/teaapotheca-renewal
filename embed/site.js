@@ -1,5 +1,5 @@
 /* tea Apotheca — 사이트 공통 틀
-   아임웹 [공통 코드 삽입]에 한 줄로 넣습니다:  <script async src=".../embed/site.js"></script>
+   아임웹 관리자 > 설정 > SEO > 고급 설정 > Header Code 에 한 줄로 넣습니다:  <script async src=".../embed/site.js"></script>
    코드 위젯을 놓을 수 없는 페이지(상품 상세·장바구니·로그인)와 SHOP 하위 분류에 리뉴얼 헤더·푸터를 붙입니다.
    본문(상품 정보·옵션·결제 버튼)은 아임웹 그대로이며, 결제 단계 페이지는 건드리지 않습니다.
    끄려면 LIVE 를 false 로 바꿔 올리면 됩니다. 미리보기: 브라우저 콘솔에서 localStorage.ta_site="1" (끄기 "0"). */
@@ -15,6 +15,11 @@
   var p = location.pathname.replace(/\/+$/, "");
   var page = window.TA_SITE_PAGE || (/^\/(shop_view|shop_cart|login|26|teabagbox|md)$/.test(p) ? "chrome-plain" : "");
   if (!page) return;
+  var hide = document.createElement("style");                      // 기존 헤더·푸터가 잠깐 보였다 사라지지 않게 바로 숨김
+  hide.textContent = "#doz_header_wrap,#doz_footer_wrap{display:none!important}";
+  (document.head || document.documentElement).appendChild(hide);
+  function undo() { var m = document.getElementById("ta-mount"); if (!m || !/ta-ready/.test(m.className)) { if (hide.parentNode) hide.parentNode.removeChild(hide); document.body && document.body.classList.remove("ta-on"); } }
+  setTimeout(undo, 7000);                                          // 틀을 못 불러오면 기존 헤더·푸터로 되돌림
   function run() {
     if (document.getElementById("ta-mount")) return;               // 이미 위젯으로 붙인 페이지
     var top = document.querySelector(".section_wrap") || document.querySelector("main");
