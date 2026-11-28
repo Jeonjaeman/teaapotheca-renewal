@@ -93,7 +93,7 @@
   var mos = $$(".mo, .lib__list");
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("active"); io.unobserve(e.target); } });
+      es.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add("active"); io.unobserve(e.target); } });   // 빠르게 지나친 요소도 표시
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
     mos.forEach(function (el) { io.observe(el); });
   } else mos.forEach(function (el) { el.classList.add("active"); });
