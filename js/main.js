@@ -90,7 +90,7 @@
   });
 
   /* ---------- 헤더 ---------- */
-  var hd = $(".hd"), lastY = 0;
+  var hd = $(".hd"), lastY = 0, accDown = 0, accUp = 0, hidden = false;
   var solid = !!hd && hd.hasAttribute("data-solid");       // 타이틀 사진이 없는 페이지: 처음부터 밝은 헤더
   function onScroll() {
     var y = window.scrollY;
@@ -100,8 +100,13 @@
     if (solid) { var pr = document.getElementById("ta-promo"); hd.style.top = Math.max(0, (pr ? pr.offsetHeight : 0) - y) + "px"; }
     var seq = $(".seq"), inSeq = false;
     if (seq) { var r = seq.getBoundingClientRect(); inSeq = r.top < 10 && r.bottom > window.innerHeight * 0.6; }
-    hd.classList.toggle("hide", (y > 500 && y > lastY + 2 && !body.classList.contains("nav-on")) || inSeq);
-    if (y < lastY - 2 && !inSeq) hd.classList.remove("hide");
+    // 숨김/보임은 한 방향으로 충분히(40px) 움직였을 때만 바꿈 — 스크롤 끝자락의 잔떨림으로 깜빡이지 않게
+    var dy = y - lastY;
+    if (dy > 0) { accDown += dy; accUp = 0; } else if (dy < 0) { accUp -= dy; accDown = 0; }
+    if (body.classList.contains("nav-on") || y <= 500) hidden = false;
+    else if (accDown > 40) hidden = true;
+    else if (accUp > 40) hidden = false;
+    hd.classList.toggle("hide", hidden || inSeq);
     lastY = y;
   }
   window.addEventListener("scroll", onScroll, { passive: true });

@@ -92,6 +92,7 @@ body.shop_view .ta-root .ta-sp,body.shop_cart .ta-root .ta-sp{height:0}
 body.login .ta-root .ta-sp,body[class*="site_join"] .ta-root .ta-sp{height:130px}
 @media(max-width:900px){.ta-root .ta-sp{height:62px}body.login .ta-root .ta-sp,body[class*="site_join"] .ta-root .ta-sp{height:96px}}
 body.ta-chrome{background:#efe9df}
+body.ta-chrome.login main .widget.login{max-width:440px;margin:0 auto;padding-bottom:40px}
 body.ta-chrome main{padding-bottom:clamp(60px,8vw,120px)}
 """
 io.open("embed/ta.css", "w", encoding="utf-8", newline="\n").write(GUARD + scope(src) + "\n.ta-root.ta-root{--promo:0px}\n")
