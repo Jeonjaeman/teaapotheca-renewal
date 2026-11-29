@@ -26,7 +26,7 @@
     if (document.getElementById("ta-mount")) return;               // 이미 위젯으로 붙인 페이지
     var top = document.querySelector(".section_wrap") || document.querySelector("main");
     if (!top || !top.parentNode) return;
-    var m = document.createElement("div"); m.id = "ta-mount"; m.setAttribute("data-page", page);
+    var m = document.createElement("div"); m.id = "ta-mount"; m.setAttribute("data-page", page); m.setAttribute("data-lenis", "0");   // 아임웹 본문 페이지: 부드러운 스크롤을 끔(상품 상세의 고정 탭과 충돌)
     top.parentNode.insertBefore(m, top);
     var s = document.createElement("script"); s.src = base + "embed/loader.js"; document.body.appendChild(s);
   }
